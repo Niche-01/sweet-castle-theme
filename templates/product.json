@@ -1,0 +1,31 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {
+        "allergens": "<p>We offer a wide variety of gluten-free pastries, and most of our items are celiac-safe. Vegan, egg-free and dairy-free options are available across the range.</p><p>We still use some wheat flour in our kitchen, so we take cross-contamination seriously. Most of our items are celiac-safe; ask our team which ones before you order. If you have a severe allergy, please speak to us so we can tell you exactly how your order is handled.</p>",
+        "show_sticky": true
+      }
+    },
+    "related": {
+      "type": "signature-carousel",
+      "settings": {
+        "heading": "Goes well with",
+        "body": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "related"
+  ]
+}

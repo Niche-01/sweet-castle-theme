@@ -1,0 +1,12 @@
+<section class="section notfound" data-section="404">
+  <div class="wrap notfound__inner">
+    <h1>{{ '404.title' | t }}</h1>
+    <p class="lede">{{ '404.subtext' | t }}</p>
+    <a class="btn btn--gold" href="{{ routes.collections_url }}">
+      <span>{{ '404.cta' | t }}</span>
+    </a>
+  </div>
+</section>
+{% schema %}
+{ "name": "404", "tag": "section", "settings": [] }
+{% endschema %}

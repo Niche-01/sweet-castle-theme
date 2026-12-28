@@ -1,0 +1,61 @@
+<section class="section addresses" data-section="addresses">
+  <div class="wrap">
+    <h1>{{ 'customer.addresses.title' | t }}</h1>
+
+    <details class="acc__item addresses__new">
+      <summary class="acc__head">
+        <span>{{ 'customer.addresses.add_new' | t }}</span>
+        <span class="acc__chev" aria-hidden="true">{% render 'icon', name: 'plus', size: 18 %}</span>
+      </summary>
+      <div class="acc__body">
+        {%- form 'customer_address', customer.new_address, novalidate: 'novalidate' -%}
+          {% render 'address-fields', form: form, prefix: 'new' %}
+          <button class="btn btn--gold" type="submit">
+            <span>{{ 'customer.addresses.add' | t }}</span>
+          </button>
+        {%- endform -%}
+      </div>
+    </details>
+
+    {%- if customer.addresses.size > 0 -%}
+      <ul class="addresses__list" role="list">
+        {%- for address in customer.addresses -%}
+          <li class="address-card">
+            {%- if address == customer.default_address -%}
+              <span class="address-card__default">{{ 'customer.addresses.default' | t }}</span>
+            {%- endif -%}
+            {{ address | format_address }}
+            <div class="address-card__actions">
+              <details class="acc__item">
+                <summary class="acc__head acc__head--sm">
+                  <span>{{ 'customer.addresses.edit' | t }}</span>
+                </summary>
+                <div class="acc__body">
+                  {%- form 'customer_address', address, novalidate: 'novalidate' -%}
+                    {% render 'address-fields', form: form, prefix: address.id %}
+                    <button class="btn btn--gold btn--sm" type="submit">
+                      <span>{{ 'customer.addresses.update' | t }}</span>
+                    </button>
+                  {%- endform -%}
+                </div>
+              </details>
+              <a class="address-card__delete" href="{{ address.url }}"
+                 data-confirm="{{ 'customer.addresses.delete_confirm' | t }}"
+                 data-method="delete">{{ 'customer.addresses.delete' | t }}</a>
+            </div>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- else -%}
+      <p class="dim">{{ 'customer.addresses.none' | t }}</p>
+    {%- endif -%}
+
+    <a class="btn btn--ghost" href="{{ routes.account_url }}">
+      {% render 'icon', name: 'arrow-left', size: 16 %}
+      <span>{{ 'customer.account.return' | t }}</span>
+    </a>
+  </div>
+</section>
+{% schema %}
+{ "name": "Addresses", "tag": "section", "settings": [] }
+{% endschema %}

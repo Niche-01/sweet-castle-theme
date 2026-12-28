@@ -1,0 +1,34 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "form": {
+      "type": "contact-form",
+      "settings": {
+        "heading": "Contact us",
+        "body": "Cake orders, catering and anything else. We usually reply the same day.",
+        "checklist_heading": "For a cake order, tell us",
+        "checklist": "<ul><li>The date you need it, and whether you are collecting or we are delivering</li><li>How many people it needs to serve</li><li>Flavours you love, and anything to avoid</li><li>Any allergies in the group, so we can tell you exactly how it is handled</li></ul>"
+      }
+    },
+    "visit": {
+      "type": "visit-us",
+      "settings": {
+        "heading": "Find the shop",
+        "map_image": "shopify://shop_images/castlebakery-Coffee-Shop-2.jpg",
+        "caption": "The counter, most mornings"
+      }
+    }
+  },
+  "order": [
+    "form",
+    "visit"
+  ]
+}

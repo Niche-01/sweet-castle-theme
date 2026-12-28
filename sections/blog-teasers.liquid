@@ -1,0 +1,66 @@
+{%- comment -%}
+  Blog teasers. Three latest posts with the depth treatment on the featured image.
+{%- endcomment -%}
+{%- liquid
+  assign blog = blogs[section.settings.blog]
+  assign posts = blog.articles
+-%}
+<section class="section teasers" data-section="blog">
+  <div class="wrap">
+    <div class="section-head teasers__head">
+      <h2 data-reveal-words>{{ section.settings.heading }}</h2>
+      {%- if blog.url != blank -%}
+        <a class="btn btn--ghost btn--sm" href="{{ blog.url }}" data-reveal>
+          <span>{{ 'blogs.article.back_to_blog' | t }}</span>
+        </a>
+      {%- endif -%}
+    </div>
+
+    {%- if posts.size > 0 -%}
+      <ul class="teasers__grid" role="list">
+        {%- for article in posts limit: section.settings.count -%}
+          <li data-reveal>
+            <article class="teaser depth-card" data-depth>
+              <a class="teaser__link" href="{{ article.url }}">
+                <span class="depth-card__media teaser__media">
+                  {%- if article.image -%}
+                    <img src="{{ article.image | image_url: width: 800 }}"
+                         srcset="{{ article.image | image_url: width: 400 }} 400w,
+                                 {{ article.image | image_url: width: 800 }} 800w"
+                         sizes="(width >= 768px) 32vw, 88vw"
+                         width="800" height="520" loading="lazy" decoding="async"
+                         alt="{{ article.image.alt | default: article.title | escape }}">
+                  {%- else -%}
+                    {{ article.title | placeholder_svg_tag: 'depth-card__placeholder' }}
+                  {%- endif -%}
+                  <span class="depth-card__sheen" aria-hidden="true"></span>
+                </span>
+                <span class="teaser__body">
+                  <span class="teaser__date tabular">
+                    {{ article.published_at | date: '%e %B %Y' }}
+                  </span>
+                  <span class="teaser__title">{{ article.title }}</span>
+                </span>
+              </a>
+            </article>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- else -%}
+      <p class="dim">{{ 'collections.general.empty' | t }}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Blog teasers",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Latest writing" },
+    { "type": "blog", "id": "blog", "label": "Blog" },
+    { "type": "range", "id": "count", "label": "How many", "min": 2, "max": 6, "step": 1, "default": 3 }
+  ],
+  "presets": [{ "name": "Blog teasers" }]
+}
+{% endschema %}

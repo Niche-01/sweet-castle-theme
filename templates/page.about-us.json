@@ -1,0 +1,219 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "intro": {
+      "type": "our-story",
+      "settings": {
+        "heading": "Some words about Sweet Castle Bakery",
+        "cta_label": "See the gallery",
+        "cta_link": "/pages/gallery",
+        "image_1": "shopify://shop_images/castlebakery-Coffee-Shop-1.jpg",
+        "image_2": "shopify://shop_images/castlebakery-Coffee-Shop-2.jpg",
+        "image_3": "shopify://shop_images/castlebakery-Latte.jpg",
+        "standfirst": "A film, a candy castle and nine months of building a bakery out of an empty office."
+      },
+      "blocks": {
+        "story-ch-1": {
+          "type": "chapter",
+          "settings": {
+            "icon": "sparkle",
+            "label": "Where it begins",
+            "heading": "A castle made of candy",
+            "text": "<p>As children we watched a film about a young child who gets lost in a forest and stumbles on a magical castle made of candy. We dreamed of living in that sweet castle.</p>"
+          }
+        },
+        "story-ch-2": {
+          "type": "chapter",
+          "settings": {
+            "icon": "castle",
+            "label": "The name",
+            "heading": "Guests treated like royalty",
+            "text": "<p>When we opened in Edmonton we wanted customers to feel like royalty, just as in the candy castle of our imagination. Hence the name.</p>"
+          }
+        },
+        "story-ch-3": {
+          "type": "chapter",
+          "settings": {
+            "icon": "whisk",
+            "label": "The build",
+            "heading": "From a home kitchen to the Tawa Centre",
+            "text": "<p>We started at home, baking cakes for weddings and family parties. Nine months of building turned a former office in the Tawa Centre into the bakery.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "story-ch-1",
+        "story-ch-2",
+        "story-ch-3"
+      ]
+    },
+    "name_story": {
+      "type": "rich-text",
+      "settings": {
+        "heading": "The reason we named our bakery Sweet Castle",
+        "body": "<p>As a little kid, we watched a movie about a young child getting lost in a forest and stumbling upon a magical castle made of candy. From that moment on, we dreamed of living in that sweet castle and indulging in all the delicious treats it had to offer.</p><p>When we started our bakery in Edmonton, we knew we wanted to build that childhood dream into the business. We wanted a space where our customers could feel like royalty, just like in the candy castle of our imagination. Hence the name.</p>"
+      }
+    },
+    "values": {
+      "type": "about-values",
+      "settings": {
+        "heading": "What we hold to"
+      },
+      "blocks": {
+        "v0": {
+          "type": "value",
+          "settings": {
+            "title": "Mission",
+            "body": "We use our passion for baking to bring joy to our customers' taste buds and make every bite an experience to remember. We source the best ingredients we can find, locally and internationally."
+          }
+        },
+        "v1": {
+          "type": "value",
+          "settings": {
+            "title": "Quality",
+            "body": "Only the highest quality ingredients, so our customers get the best possible taste in every bite."
+          }
+        },
+        "v2": {
+          "type": "value",
+          "settings": {
+            "title": "Creativity",
+            "body": "We experiment with new flavours and techniques, so there is always something new on the counter."
+          }
+        },
+        "v3": {
+          "type": "value",
+          "settings": {
+            "title": "Community",
+            "body": "We support our local community, from sourcing with local farmers to partnering with local charities."
+          }
+        },
+        "v4": {
+          "type": "value",
+          "settings": {
+            "title": "Customer satisfaction",
+            "body": "We value feedback and use it to keep improving the bakery."
+          }
+        },
+        "v5": {
+          "type": "value",
+          "settings": {
+            "title": "Teamwork",
+            "body": "A positive and supportive place to work, because that is what lets us do our best work."
+          }
+        }
+      },
+      "block_order": [
+        "v0",
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5"
+      ]
+    },
+    "why": {
+      "type": "why-us",
+      "settings": {
+        "heading": "Why choose Sweet Castle Bakery",
+        "body": "A year of work built a wide variety of gluten-free pastries, with vegan, egg-free and dairy-free options alongside.",
+        "allergen_title": "About cross-contamination",
+        "allergen_notice": "<p>We still use some wheat flour in our kitchen, so we take cross-contamination seriously. Most of our items are celiac-safe; ask our team which ones before you order. If you have a severe allergy, please speak to us so we can tell you exactly how your order is handled.</p>"
+      },
+      "blocks": {
+        "s0": {
+          "type": "stat",
+          "settings": {
+            "count_collection": "gluten-free",
+            "label": "gluten-free items in our case"
+          }
+        },
+        "s1": {
+          "type": "stat",
+          "settings": {
+            "value": "9",
+            "suffix": "",
+            "label": "months spent building the bakery"
+          }
+        },
+        "p0": {
+          "type": "point",
+          "settings": {
+            "icon": "check",
+            "title": "Indistinguishable from the original",
+            "body": "A cutting-edge technique means our gluten-free pastries are hard to tell from the traditional ones."
+          }
+        },
+        "p1": {
+          "type": "point",
+          "settings": {
+            "icon": "heart",
+            "title": "Vegan, egg-free, dairy-free",
+            "body": "Options across the case for healthier lifestyles and allergy-conscious customers."
+          }
+        }
+      },
+      "block_order": [
+        "s0",
+        "s1",
+        "p0",
+        "p1"
+      ]
+    },
+    "chefs": {
+      "type": "chefs",
+      "settings": {
+        "heading": "The people behind the counter"
+      },
+      "blocks": {
+        "c0": {
+          "type": "chef",
+          "settings": {
+            "portrait": "shopify://shop_images/Mahsa-Tabibiyan.jpg",
+            "name": "Mahsa Tabibiyan",
+            "role": "Owner and head chef",
+            "bio": "Trained under French pastry masters, and the reason so much of our case is gluten free."
+          }
+        },
+        "c1": {
+          "type": "chef",
+          "settings": {
+            "portrait": "shopify://shop_images/Yuliia-Oparadzhy.jpg",
+            "name": "Yuliia Oparadzhy",
+            "role": "Baker",
+            "bio": "In before dawn, so the croissants are out of the oven when the doors open."
+          }
+        },
+        "c2": {
+          "type": "chef",
+          "settings": {
+            "portrait": "shopify://shop_images/Sonia-Chambal.jpg",
+            "name": "Sonia Chambal",
+            "role": "Barista and supervisor",
+            "bio": "Pulls the shots and remembers how you take your coffee."
+          }
+        }
+      },
+      "block_order": [
+        "c0",
+        "c1",
+        "c2"
+      ]
+    }
+  },
+  "order": [
+    "intro",
+    "name_story",
+    "values",
+    "why",
+    "chefs"
+  ]
+}

@@ -1,0 +1,51 @@
+{%- comment -%}Cart page. The drawer is the default, but this stays a real, linkable page.{%- endcomment -%}
+<section class="section cart-page" data-section="cart">
+  <div class="wrap">
+    <h1>{{ 'cart.general.title' | t }}</h1>
+
+    {%- if cart.item_count > 0 -%}
+      <form action="{{ routes.cart_url }}" method="post" novalidate class="cart-page__form">
+        <ul class="cart-lines" role="list">
+          {%- for item in cart.items -%}
+            {% render 'cart-line', item: item %}
+          {%- endfor -%}
+        </ul>
+
+        <aside class="cart-page__side">
+          {%- if settings.cart_notes -%}
+            <div class="field">
+              <label class="field__label" for="cart-note">{{ 'cart.general.note' | t }}</label>
+              <textarea class="field__input" id="cart-note" name="note" rows="3"
+                        placeholder="{{ 'cart.general.note_placeholder' | t }}">{{ cart.note }}</textarea>
+            </div>
+          {%- endif -%}
+
+          <div class="cart-total">
+            <span>{{ 'cart.general.subtotal' | t }}</span>
+            <span class="tabular">{{ cart.total_price | money }}</span>
+          </div>
+          <p class="dim cart-page__tax">{{ 'cart.general.taxes_and_shipping_at_checkout' | t }}</p>
+
+          <button class="btn btn--gold btn--block" type="submit" name="checkout">
+            <span>{{ 'cart.general.checkout' | t }}</span>
+          </button>
+          <a class="btn btn--ghost btn--block" href="{{ routes.all_products_collection_url }}">
+            <span>{{ 'general.continue_shopping' | t }}</span>
+          </a>
+        </aside>
+      </form>
+    {%- else -%}
+      <div class="empty">
+        <h2 class="empty__title">{{ 'cart.general.empty' | t }}</h2>
+        <p class="dim">{{ 'cart.general.empty_body' | t }}</p>
+        <a class="btn btn--gold" href="{{ routes.all_products_collection_url }}">
+          <span>{{ 'general.continue_shopping' | t }}</span>
+        </a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{ "name": "Cart", "tag": "section", "settings": [] }
+{% endschema %}

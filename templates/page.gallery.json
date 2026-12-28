@@ -1,0 +1,223 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "gallery": {
+      "type": "gallery-full",
+      "settings": {
+        "heading": "Gallery",
+        "body": "Photographs from the shop on 66 Street: the case, the counter and what comes out of the oven."
+      },
+      "blocks": {
+        "g0": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/castlebakery-Coffee-10.jpg"
+          }
+        },
+        "g1": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/castlebakery-Coffee-2.jpg"
+          }
+        },
+        "g2": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/castlebakery-Coffee-3.jpg"
+          }
+        },
+        "g3": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/castlebakery-Coffee-4.jpg"
+          }
+        },
+        "g4": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/castlebakery-Coffee-5.jpg"
+          }
+        },
+        "g5": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/castlebakery-Coffee-Shop-1.jpg"
+          }
+        },
+        "g6": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/castlebakery-Coffee-Shop-2.jpg"
+          }
+        },
+        "g7": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/castlebakery-Gallery10.jpg"
+          }
+        },
+        "g8": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/castlebakery-Gallery11.jpg"
+          }
+        },
+        "g9": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/castlebakery-Gallery12.jpg"
+          }
+        },
+        "g10": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/castlebakery-Gallery13.jpg"
+          }
+        },
+        "g11": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/castlebakery-Gallery14.jpg"
+          }
+        },
+        "g12": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/castlebakery-Gallery15.jpg"
+          }
+        },
+        "g13": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/castlebakery-Gallery16.jpg"
+          }
+        },
+        "g14": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/castlebakery-Gallery17.jpg"
+          }
+        },
+        "g15": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/castlebakery-Gallery18.jpg"
+          }
+        },
+        "g16": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/castlebakery-Gallery19.jpg"
+          }
+        },
+        "g17": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/castlebakery-Gallery20.jpg"
+          }
+        },
+        "g18": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/castlebakery-Gallery21.jpg"
+          }
+        },
+        "g19": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/castlebakery-Gallery22.jpg"
+          }
+        },
+        "g20": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/castlebakery-Gallery23.jpg"
+          }
+        },
+        "g21": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/castlebakery-Gallery25.jpg"
+          }
+        },
+        "g22": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/castlebakery-Gallery26.jpg"
+          }
+        },
+        "g23": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/castlebakery-Gallery27.jpg"
+          }
+        },
+        "g24": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/castlebakery-Gallery28.jpg"
+          }
+        },
+        "g25": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/castlebakery-Gallery29.jpg"
+          }
+        },
+        "g26": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/castlebakery-Gallery30.jpg"
+          }
+        },
+        "g27": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/castlebakery-Latte.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "g0",
+        "g1",
+        "g2",
+        "g3",
+        "g4",
+        "g5",
+        "g6",
+        "g7",
+        "g8",
+        "g9",
+        "g10",
+        "g11",
+        "g12",
+        "g13",
+        "g14",
+        "g15",
+        "g16",
+        "g17",
+        "g18",
+        "g19",
+        "g20",
+        "g21",
+        "g22",
+        "g23",
+        "g24",
+        "g25",
+        "g26",
+        "g27"
+      ]
+    }
+  },
+  "order": [
+    "gallery"
+  ]
+}

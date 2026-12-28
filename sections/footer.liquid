@@ -1,0 +1,94 @@
+{%- comment -%}
+  Footer. Motion: the wordmark carries a slow shimmer along the metallic ramp,
+  the only ambient motion down here.
+{%- endcomment -%}
+<footer class="ftr wash" role="contentinfo">
+  <span class="filigree" aria-hidden="true"></span>
+
+  <div class="wrap ftr__top">
+    <div class="ftr__brand">
+      <img class="ftr__mark" src="{{ 'logo-footer.png' | asset_url }}"
+           alt="{{ shop.name }}" width="252" height="215" loading="lazy">
+      <p class="dim ftr__blurb">
+        French pastry and gluten-free baking in Edmonton. Named after a castle made of
+        candy, and run so you feel like royalty when you walk in.
+      </p>
+      <p class="dim ftr__blurb ftr__diet">Gluten-free options, vegan options and halal options available.</p>
+      {%- assign social_keys = 'instagram,facebook,tiktok,youtube' | split: ',' -%}
+      <ul class="ftr__social" role="list">
+        {%- for key in social_keys -%}
+          {%- assign link = settings[key] -%}
+          {%- if link != blank -%}
+            <li><a href="{{ link }}" aria-label="{{ key | capitalize }}" rel="noopener"
+                   target="_blank">{% render 'icon', name: key %}</a></li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </div>
+
+    <div class="ftr__col">
+      <h2 class="ftr__h">Visit</h2>
+      <address class="ftr__address">
+        <p>{{ settings.address | newline_to_br }}</p>
+        <p><a href="tel:{{ settings.phone | remove: ' ' | remove: '(' | remove: ')' | remove: '-' }}">
+          {{ settings.phone }}</a></p>
+        <p><a href="mailto:{{ settings.email }}">{{ settings.email }}</a></p>
+      </address>
+    </div>
+
+    <div class="ftr__col">
+      <h2 class="ftr__h">Hours</h2>
+      <div class="ftr__hours tabular">{{ settings.hours | newline_to_br }}</div>
+    </div>
+
+    <div class="ftr__col">
+      <h2 class="ftr__h">More</h2>
+      <ul class="ftr__links" role="list">
+        {%- for link in linklists[section.settings.menu].links -%}
+          <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+        {%- endfor -%}
+      </ul>
+    </div>
+
+    {%- if section.settings.show_newsletter -%}
+      <div class="ftr__col ftr__col--news">
+        <h2 class="ftr__h">{{ 'general.newsletter.heading' | t }}</h2>
+        <p class="dim">{{ 'general.newsletter.body' | t }}</p>
+        {%- form 'customer' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <div class="field">
+            <label class="field__label" for="newsletter-email">
+              {{ 'general.newsletter.label' | t }}
+            </label>
+            <div class="field__row">
+              <input class="field__input" id="newsletter-email" type="email"
+                     name="contact[email]" autocomplete="email" required
+                     placeholder="{{ 'general.newsletter.placeholder' | t }}">
+              <button class="btn btn--gold btn--sm" type="submit">
+                <span>{{ 'general.newsletter.submit' | t }}</span>
+              </button>
+            </div>
+          </div>
+        {%- endform -%}
+      </div>
+    {%- endif -%}
+  </div>
+
+  <div class="wrap ftr__base">
+    <p class="dim">
+      This website is built by
+      <a href="https://www.photonmotion.com/" target="_blank" rel="noopener">Photon Motion Inc.</a>
+      &copy; {{ 'now' | date: '%Y' }} {{ 'sections.footer.copyright' | t }}
+    </p>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Footer menu", "default": "footer" },
+    { "type": "checkbox", "id": "show_newsletter", "label": "Newsletter sign-up", "default": true }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,109 @@
+{%- comment -%}
+  Reviews.
+  - With a Trustindex widget ID set: the live Google reviews widget is shown, so the
+    reviews, rating and count stay current on their own (client guidelines, section 5).
+  - Without one: the hand-picked review cards below are shown as a fallback, in a
+    scroll-snap rail, drag enabled, auto-advancing until the visitor touches it.
+{%- endcomment -%}
+{%- assign widget_id = section.settings.trustindex_id | strip -%}
+<section class="section reviews wash" data-section="reviews">
+  <div class="wrap">
+    <div class="section-head reviews__head">
+      <div>
+        <h2 data-reveal-words>{{ section.settings.heading }}</h2>
+        {%- if section.settings.body != blank -%}
+          <p class="lede" data-reveal>{{ section.settings.body }}</p>
+        {%- endif -%}
+      </div>
+      {%- if widget_id == blank -%}
+      <div class="sig__nav" data-reveal>
+        <button class="rail__btn" type="button" data-rail-prev
+                aria-label="{{ 'accessibility.previous_slide' | t }}">
+          {% render 'icon', name: 'arrow-left' %}
+        </button>
+        <button class="rail__btn" type="button" data-rail-next
+                aria-label="{{ 'accessibility.next_slide' | t }}">
+          {% render 'icon', name: 'arrow-right' %}
+        </button>
+      </div>
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- if widget_id != blank -%}
+  <div class="wrap reviews__widget" data-reveal>
+    {%- comment -%} Trustindex renders the widget where its loader script sits. {%- endcomment -%}
+    <script defer async src="https://cdn.trustindex.io/loader.js?{{ widget_id | url_encode }}"></script>
+  </div>
+  {%- else -%}
+
+  <ul class="rail rail--reviews" role="list" data-rail
+      {% if section.settings.autoplay %}data-rail-auto="6500"{% endif %}
+      tabindex="0" aria-label="{{ section.settings.heading | escape }}">
+    {%- for block in section.blocks -%}
+      <li class="rail__item rail__item--review" {{ block.shopify_attributes }} style="--i: {{ forloop.index0 }}" data-reveal>
+        <figure class="review">
+          <span class="review__mark" aria-hidden="true">
+            <svg aria-hidden="true" viewBox="0 0 48 32" fill="currentColor" width="40" height="27" focusable="false">
+              <path d="M0 32V18.2C0 8.6 6.1 1.7 15.9 0l1.8 4.6c-5.3 1.4-8.4 4.9-8.8 9.4H18V32H0Zm30 0V18.2C30 8.6 36.1 1.7 45.9 0l1.8 4.6c-5.3 1.4-8.4 4.9-8.8 9.4H48V32H30Z"/>
+            </svg>
+          </span>
+
+          <div class="review__stars" role="img"
+               aria-label="{{ 'accessibility.star_rating' | t: rating: block.settings.rating, max: 5 }}">
+            {%- for i in (1..5) -%}
+              <span class="review__star{% if i > block.settings.rating %} is-empty{% endif %}"
+                    aria-hidden="true">{% render 'icon', name: 'star', size: 15 %}</span>
+            {%- endfor -%}
+          </div>
+
+          <blockquote class="review__quote">{{ block.settings.quote }}</blockquote>
+
+          <figcaption class="review__by">
+            {%- if block.settings.avatar != blank -%}
+              <img class="review__avatar" src="{{ block.settings.avatar | image_url: width: 96 }}"
+                   width="48" height="48" loading="lazy" decoding="async" alt="">
+            {%- endif -%}
+            <span class="review__meta">
+              <span class="review__name">{{ block.settings.name }}</span>
+              <span class="review__source">{{ block.settings.source }}</span>
+            </span>
+          </figcaption>
+        </figure>
+      </li>
+    {%- endfor -%}
+  </ul>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Reviews",
+  "tag": "section",
+  "max_blocks": 24,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "What people say" },
+    { "type": "textarea", "id": "body", "label": "Short paragraph",
+      "default": "Reviews left by customers on Google." },
+    { "type": "checkbox", "id": "autoplay", "label": "Advance on its own", "default": true },
+    { "type": "header", "content": "Live Google reviews (Trustindex)" },
+    {
+      "type": "text", "id": "trustindex_id", "label": "Trustindex widget ID",
+      "info": "From Trustindex: the code after 'loader.js?' in the widget embed code. When set, the live widget replaces the review cards below."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review", "name": "Review",
+      "settings": [
+        { "type": "image_picker", "id": "avatar", "label": "Photograph" },
+        { "type": "text", "id": "name", "label": "Name" },
+        { "type": "text", "id": "source", "label": "Source", "default": "Google review" },
+        { "type": "range", "id": "rating", "label": "Stars", "min": 1, "max": 5, "step": 1, "default": 5 },
+        { "type": "textarea", "id": "quote", "label": "Review" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Reviews", "blocks": [{ "type": "review" }] }]
+}
+{% endschema %}

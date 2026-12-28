@@ -1,0 +1,89 @@
+{%- comment -%}
+  Signature products. A scroll-snap rail rather than a hijacked horizontal pan:
+  the rail is draggable, keyboard-reachable and needs no pinning, which keeps the
+  page scrollable on touch. Products are chosen by the merchant, defaulting to the
+  ones reviewers name repeatedly.
+
+  On a product page the same section is reused as "Goes well with", where picking
+  products by hand makes no sense: it fills itself from the collection the product
+  sits in, skipping the product being viewed. With no blocks and nothing to fall
+  back to, the whole section is dropped rather than printing a heading over an
+  empty rail.
+{%- endcomment -%}
+{%- liquid
+  assign picks = section.blocks
+  assign auto = false
+  if picks.size == 0 and product != blank
+    assign source = product.collections.first
+    if source != blank
+      assign auto = true
+    endif
+  endif
+-%}
+{%- if picks.size == 0 and auto == false -%}
+  {%- comment -%} Nothing to show; render nothing at all. {%- endcomment -%}
+{%- else -%}
+<section class="section sig" data-section="signature">
+  <div class="wrap">
+    <div class="section-head sig__head">
+      <div>
+        <h2 data-reveal-words>{{ section.settings.heading }}</h2>
+      </div>
+      {%- if section.settings.body != blank -%}
+        <p class="lede sig__lede" data-reveal>{{ section.settings.body }}</p>
+      {%- endif -%}
+      <div class="sig__nav" data-reveal>
+        <button class="rail__btn" type="button" data-rail-prev
+                aria-label="{{ 'accessibility.previous_slide' | t }}">
+          {% render 'icon', name: 'arrow-left' %}
+        </button>
+        <button class="rail__btn" type="button" data-rail-next
+                aria-label="{{ 'accessibility.next_slide' | t }}">
+          {% render 'icon', name: 'arrow-right' %}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <ul class="rail" role="list" data-rail tabindex="0"
+      aria-label="{{ section.settings.heading | escape }}">
+    {%- if auto -%}
+      {%- assign shown = 0 -%}
+      {%- for p in source.products limit: 12 -%}
+        {%- if p.handle == product.handle -%}{%- continue -%}{%- endif -%}
+        {%- if shown >= 8 -%}{%- break -%}{%- endif -%}
+        <li class="rail__item" style="--i: {{ shown }}" data-reveal>
+          {% render 'product-card', product: p %}
+        </li>
+        {%- assign shown = shown | plus: 1 -%}
+      {%- endfor -%}
+    {%- else -%}
+      {%- for block in picks -%}
+        {%- assign p = all_products[block.settings.product] -%}
+        {%- if p == blank or p.title == blank -%}{%- continue -%}{%- endif -%}
+        <li class="rail__item" {{ block.shopify_attributes }} style="--i: {{ forloop.index0 }}" data-reveal>
+          {% render 'product-card', product: p %}
+        </li>
+      {%- endfor -%}
+    {%- endif -%}
+  </ul>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Signature products",
+  "tag": "section",
+  "max_blocks": 14,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "What people come back for" },
+    { "type": "textarea", "id": "body", "label": "Short paragraph",
+      "default": "The almond croissant and the mocha latte, named again and again in our reviews." }
+  ],
+  "blocks": [
+    { "type": "item", "name": "Product",
+      "settings": [{ "type": "product", "id": "product", "label": "Product" }] }
+  ],
+  "presets": [{ "name": "Signature products", "blocks": [{ "type": "item" }] }]
+}
+{% endschema %}

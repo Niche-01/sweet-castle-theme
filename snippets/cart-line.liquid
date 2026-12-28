@@ -1,0 +1,33 @@
+<li class="cart-line" data-line-key="{{ item.key }}">
+  <a class="cart-line__media" href="{{ item.url }}">
+    {%- if item.image -%}
+      <img src="{{ item.image | image_url: width: 200 }}" width="92" height="92"
+           loading="lazy" decoding="async" alt="{{ item.product_title | escape }}">
+    {%- endif -%}
+  </a>
+  <div class="cart-line__body">
+    <h3 class="cart-line__title"><a href="{{ item.url }}">{{ item.product_title }}</a></h3>
+    {%- unless item.variant_title == blank or item.variant_title == 'Default' -%}
+      <p class="cart-line__variant dim">{{ item.variant_title }}</p>
+    {%- endunless -%}
+    <div class="cart-line__controls">
+      <div class="qty qty--sm" role="group" aria-label="{{ 'products.product.quantity' | t }}">
+        <button class="qty__btn" type="button" data-line-qty="-1" data-key="{{ item.key }}"
+                aria-label="{{ 'products.product.decrease_quantity' | t }}">
+          {% render 'icon', name: 'minus', size: 14 %}
+        </button>
+        <input class="qty__input tabular" type="number" value="{{ item.quantity }}" min="0"
+               data-line-input data-key="{{ item.key }}"
+               aria-label="{{ 'products.product.quantity' | t }}">
+        <button class="qty__btn" type="button" data-line-qty="1" data-key="{{ item.key }}"
+                aria-label="{{ 'products.product.increase_quantity' | t }}">
+          {% render 'icon', name: 'plus', size: 14 %}
+        </button>
+      </div>
+      <button class="cart-line__remove" type="button" data-line-remove data-key="{{ item.key }}">
+        {{ 'cart.general.remove' | t }}
+      </button>
+    </div>
+  </div>
+  <p class="cart-line__price tabular">{{ item.final_line_price | money }}</p>
+</li>

@@ -1,0 +1,139 @@
+{%- comment -%}
+  Visit us.
+
+  Four flat label/value rows became four cards, each with a medallion icon that
+  wears the same travelling glaze ring as the product cards, and the hours card
+  lists each day with today picked out (visit.js marks it, in the shop's own
+  timezone). The open/closed pill sits beside the heading rather than under it,
+  and the three things a visitor actually wants to do next -- directions, call,
+  email -- are buttons instead of an empty column.
+
+  The photograph is a photograph: it links out to Google Maps when a link is set,
+  but it is captioned and described as the shop, not as a map.
+{%- endcomment -%}
+{%- liquid
+  assign tel = settings.phone | remove: ' ' | remove: '(' | remove: ')' | remove: '-'
+  assign hour_lines = settings.hours | strip | newline_to_br | split: '<br />'
+-%}
+<section class="section visit" data-section="visit">
+  <div class="wrap visit__grid">
+
+    <header class="visit__head">
+      <h2 data-reveal-words>{{ section.settings.heading }}</h2>
+      <span class="filigree visit__rule" aria-hidden="true" data-reveal></span>
+      <p class="visit__status" data-open-now
+         data-hours="{{ settings.hours | escape }}" hidden>
+        <span class="visit__dot" aria-hidden="true"></span>
+        <span data-open-now-text></span>
+      </p>
+    </header>
+
+    <ul class="visit__cards" role="list">
+      {%- if settings.address != blank -%}
+        <li class="visit__card" data-reveal style="--i: 0">
+          <span class="visit__medal" aria-hidden="true">{% render 'icon', name: 'map-pin', size: 24 %}</span>
+          <h3 class="visit__label">Address</h3>
+          <p class="visit__value">{{ settings.address | newline_to_br }}</p>
+        </li>
+      {%- endif -%}
+
+      {%- if settings.hours != blank -%}
+        <li class="visit__card visit__card--hours" data-reveal style="--i: 1">
+          <span class="visit__medal" aria-hidden="true">{% render 'icon', name: 'clock', size: 24 %}</span>
+          <h3 class="visit__label">Hours</h3>
+          <ul class="visit__hours tabular" role="list" data-hours-list>
+            {%- for line in hour_lines -%}
+              {%- assign clean = line | strip -%}
+              {%- if clean != blank -%}
+                <li data-hours-line>{{ clean }}</li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        </li>
+      {%- endif -%}
+
+      {%- if settings.phone != blank -%}
+        <li class="visit__card" data-reveal style="--i: 2">
+          <span class="visit__medal" aria-hidden="true">{% render 'icon', name: 'phone', size: 24 %}</span>
+          <h3 class="visit__label">Phone</h3>
+          <p class="visit__value"><a href="tel:{{ tel }}">{{ settings.phone }}</a></p>
+        </li>
+      {%- endif -%}
+
+      {%- if settings.email != blank -%}
+        <li class="visit__card" data-reveal style="--i: 3">
+          <span class="visit__medal" aria-hidden="true">{% render 'icon', name: 'mail', size: 24 %}</span>
+          <h3 class="visit__label">Email</h3>
+          <p class="visit__value"><a href="mailto:{{ settings.email }}">{{ settings.email }}</a></p>
+        </li>
+      {%- endif -%}
+    </ul>
+
+    <div class="visit__actions" data-reveal>
+      {%- if settings.map_url != blank -%}
+        <a class="btn btn--gold" href="{{ settings.map_url }}" target="_blank" rel="noopener">
+          {% render 'icon', name: 'map-pin', size: 18 %}
+          <span>{{ 'general.social.maps' | t }}</span>
+        </a>
+      {%- endif -%}
+      {%- if settings.phone != blank -%}
+        <a class="btn btn--ghost" href="tel:{{ tel }}">
+          {% render 'icon', name: 'phone', size: 18 %}
+          <span>Call the shop</span>
+        </a>
+      {%- endif -%}
+      {%- if settings.email != blank -%}
+        <a class="btn btn--ghost" href="mailto:{{ settings.email }}">
+          {% render 'icon', name: 'mail', size: 18 %}
+          <span>Email us</span>
+        </a>
+      {%- endif -%}
+    </div>
+
+    <figure class="visit__shot" data-reveal>
+      {%- if section.settings.map_image != blank -%}
+        {%- capture shot -%}
+          <span class="visit__shot-frame arch">
+            <img src="{{ section.settings.map_image | image_url: width: 1000 }}"
+                 srcset="{{ section.settings.map_image | image_url: width: 600 }} 600w,
+                         {{ section.settings.map_image | image_url: width: 1000 }} 1000w"
+                 sizes="(width >= 900px) 40vw, 90vw"
+                 width="1000" height="1100" loading="lazy" decoding="async"
+                 alt="{{ section.settings.map_image.alt | default: 'The pastry counter at Sweet Castle Bakery' | escape }}">
+          </span>
+        {%- endcapture -%}
+        {%- if settings.map_url != blank -%}
+          <a class="visit__shot-link" href="{{ settings.map_url }}" target="_blank" rel="noopener"
+             aria-label="{{ 'general.social.maps' | t }}">{{ shot }}</a>
+        {%- else -%}
+          {{ shot }}
+        {%- endif -%}
+        {%- if section.settings.caption != blank -%}
+          <figcaption class="visit__caption">{{ section.settings.caption }}</figcaption>
+        {%- endif -%}
+      {%- else -%}
+        <div class="visit__shot-empty">
+          <p class="dim">Add a photograph of the shop in the theme editor.</p>
+        </div>
+      {%- endif -%}
+    </figure>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Visit us",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Come and see us" },
+    {
+      "type": "image_picker", "id": "map_image", "label": "Photograph",
+      "info": "A photograph of the shop. It links out to the Google Maps link from theme settings. Address, hours, phone and email all come from theme settings."
+    },
+    { "type": "text", "id": "caption", "label": "Caption",
+      "default": "The counter, most mornings" }
+  ],
+  "presets": [{ "name": "Visit us" }]
+}
+{% endschema %}

@@ -1,0 +1,362 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "general": {
+    "meta": {
+      "tags": "Tagged \"{{ tags }}\"",
+      "page": "Page {{ page }}"
+    },
+    "search": {
+      "search": "Search",
+      "placeholder": "Croissants, macarons, gluten free...",
+      "submit": "Search",
+      "results_with_count": {
+        "one": "{{ count }} result",
+        "other": "{{ count }} results"
+      },
+      "no_results": "Nothing matched \"{{ terms }}\". Try a shorter word, or browse the categories.",
+      "reset": "Clear search",
+      "products": "Products",
+      "collections": "Categories",
+      "articles": "From the blog",
+      "pages": "Pages",
+      "view_all": "See all results"
+    },
+    "pagination": {
+      "label": "Pagination",
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page {{ number }}"
+    },
+    "newsletter": {
+      "heading": "Sweet news, now and then",
+      "body": "New bakes, seasonal boxes and the occasional gluten-free experiment.",
+      "placeholder": "you@example.com",
+      "label": "Email address",
+      "submit": "Sign up",
+      "success": "You are on the list. Check your inbox to confirm.",
+      "error": "That email does not look right. Try again?"
+    },
+    "social": {
+      "instagram": "Instagram",
+      "facebook": "Facebook",
+      "tiktok": "TikTok",
+      "youtube": "YouTube",
+      "maps": "Find us on Google Maps"
+    },
+    "breadcrumbs": {
+      "label": "Breadcrumb",
+      "home": "Home"
+    },
+    "continue_shopping": "Keep browsing",
+    "close": "Close",
+    "open": "Open",
+    "menu": "Menu",
+    "loading": "Loading"
+  },
+  "accessibility": {
+    "skip_to_content": "Skip to the main content",
+    "close": "Close",
+    "menu": "Open the menu",
+    "cart": "Open the basket",
+    "search": "Open search",
+    "next_slide": "Next",
+    "previous_slide": "Previous",
+    "carousel": "Carousel",
+    "slide_of": "Slide {{ current }} of {{ total }}",
+    "star_rating": "{{ rating }} out of {{ max }} stars",
+    "decorative_only": "Decorative",
+    "hero_description": "A castle built from cakes, croissants and macarons, standing in a forest with sugar drifting through the air.",
+    "play_video": "Play the video",
+    "zoom_image": "Open the full-size image"
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to basket",
+      "quick_add": "Quick add",
+      "adding": "Adding",
+      "added": "In your basket",
+      "sold_out": "Sold out",
+      "unavailable": "Unavailable",
+      "unavailable_variant": "That option is not available",
+      "on_sale": "On offer",
+      "save_amount": "Save {{ amount }}",
+      "from_price": "From {{ price }}",
+      "price": "Price",
+      "regular_price": "Regular price",
+      "sale_price": "Offer price",
+      "quantity": "Quantity",
+      "increase_quantity": "Add one",
+      "decrease_quantity": "Remove one",
+      "view_details": "See the details",
+      "description": "Description",
+      "ingredients": "Ingredients",
+      "allergens": "Allergens",
+      "nutrition": "Nutrition",
+      "related": "Goes well with",
+      "image_gallery": "Product photographs",
+      "pickup_only": "Collection from the shop",
+      "share": "Share"
+    },
+    "facets": {
+      "filter": "Filter",
+      "filter_and_sort": "Filter and sort",
+      "sort_by": "Sort by",
+      "apply": "Apply",
+      "clear": "Clear",
+      "clear_all": "Clear all",
+      "reset": "Reset",
+      "from": "From",
+      "to": "To",
+      "max_price": "The highest price is {{ price }}",
+      "show_more": "Show more",
+      "show_less": "Show less",
+      "filters_selected": {
+        "one": "{{ count }} filter",
+        "other": "{{ count }} filters"
+      },
+      "product_count": {
+        "one": "{{ product_count }} of {{ count }} product",
+        "other": "{{ product_count }} of {{ count }} products"
+      }
+    },
+    "wishlist": {
+      "add": "Save for later",
+      "remove": "Remove from saved",
+      "added": "Saved",
+      "title": "Saved for later",
+      "empty": "Nothing saved yet. Tap the heart on anything you want to come back to.",
+      "count": {
+        "one": "{{ count }} saved item",
+        "other": "{{ count }} saved items"
+      }
+    }
+  },
+  "collections": {
+    "general": {
+      "no_matches": "Nothing here matches those filters yet.",
+      "items_with_count": {
+        "one": "{{ count }} item",
+        "other": "{{ count }} items"
+      },
+      "view_collection": "Browse",
+      "all_products": "Everything",
+      "empty": "This category is empty just now. Try another, or ask us in the shop."
+    },
+    "sorting": {
+      "featured": "Our picks",
+      "best_selling": "Most popular",
+      "az": "A to Z",
+      "za": "Z to A",
+      "price_ascending": "Price, low to high",
+      "price_descending": "Price, high to low",
+      "date_descending": "Newest first",
+      "date_ascending": "Oldest first"
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "Your basket",
+      "empty": "Your basket is empty",
+      "empty_body": "Nothing in here yet. The croissants are a good place to start.",
+      "remove": "Remove",
+      "note": "Gift message",
+      "note_placeholder": "Writing on the box, or anything we should know.",
+      "subtotal": "Subtotal",
+      "total": "Total",
+      "taxes_and_shipping_at_checkout": "Taxes and delivery worked out at checkout",
+      "checkout": "Checkout",
+      "view_cart": "View the basket",
+      "update": "Update",
+      "item_count": {
+        "one": "{{ count }} item",
+        "other": "{{ count }} items"
+      },
+      "free_shipping_progress": "{{ amount }} away from free delivery",
+      "free_shipping_reached": "Free delivery unlocked",
+      "quantity_error": "Only {{ quantity }} of this left in stock",
+      "error": "Something went wrong updating your basket. Try once more."
+    }
+  },
+  "customer": {
+    "account": {
+      "title": "Your account",
+      "details": "Your details",
+      "view_addresses": "Address book",
+      "return": "Back to your account",
+      "no_orders": "You have not ordered anything yet."
+    },
+    "activate_account": {
+      "title": "Activate your account",
+      "subtext": "Choose a password to finish setting up your account.",
+      "password": "Password",
+      "password_confirm": "Confirm the password",
+      "submit": "Activate",
+      "cancel": "Decline the invitation"
+    },
+    "addresses": {
+      "title": "Address book",
+      "add_new": "Add an address",
+      "edit_address": "Edit this address",
+      "first_name": "First name",
+      "last_name": "Last name",
+      "company": "Company",
+      "address1": "Address",
+      "address2": "Flat, unit or building",
+      "city": "City",
+      "country": "Country or region",
+      "province": "Province",
+      "zip": "Postcode",
+      "phone": "Phone",
+      "set_default": "Use this as my default address",
+      "add": "Save the address",
+      "update": "Save changes",
+      "cancel": "Cancel",
+      "edit": "Edit",
+      "delete": "Delete",
+      "delete_confirm": "Delete this address for good?",
+      "default": "Default",
+      "none": "No addresses saved yet."
+    },
+    "login": {
+      "title": "Log in",
+      "email": "Email",
+      "password": "Password",
+      "forgot_password": "Forgotten your password?",
+      "submit": "Log in",
+      "no_account": "No account yet?",
+      "create_account": "Create one",
+      "guest_title": "Carry on as a guest",
+      "guest_continue": "Continue"
+    },
+    "recover_password": {
+      "title": "Reset your password",
+      "subtext": "Tell us your email and we will send a reset link.",
+      "submit": "Send the link",
+      "success": "Check your email for the reset link.",
+      "cancel": "Back to logging in"
+    },
+    "register": {
+      "title": "Create an account",
+      "first_name": "First name",
+      "last_name": "Last name",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Create the account",
+      "has_account": "Already have an account?",
+      "login": "Log in"
+    },
+    "reset_password": {
+      "title": "Choose a new password",
+      "password": "New password",
+      "password_confirm": "Confirm the new password",
+      "submit": "Save it"
+    },
+    "orders": {
+      "title": "Your orders",
+      "order_number": "Order",
+      "date": "Date",
+      "payment_status": "Payment",
+      "fulfillment_status": "Status",
+      "total": "Total",
+      "none": "No orders yet."
+    },
+    "order": {
+      "title": "Order {{ name }}",
+      "date_html": "Placed on {{ date }}",
+      "cancelled_html": "Cancelled on {{ date }}",
+      "cancelled_reason": "Reason: {{ reason }}",
+      "billing_address": "Billing address",
+      "shipping_address": "Delivery address",
+      "payment_status": "Payment",
+      "fulfillment_status": "Status",
+      "product": "Item",
+      "sku": "SKU",
+      "price": "Price",
+      "quantity": "Quantity",
+      "total": "Total",
+      "subtotal": "Subtotal",
+      "shipping": "Delivery",
+      "tax": "Tax",
+      "discount": "Discount",
+      "track_shipment": "Track this parcel"
+    }
+  },
+  "blogs": {
+    "article": {
+      "read_more": "Read the post",
+      "back_to_blog": "All posts",
+      "posted_on": "Posted {{ date }}",
+      "by_author": "By {{ author }}",
+      "reading_time": "{{ minutes }} min read",
+      "share": "Share this",
+      "comments": {
+        "one": "{{ count }} comment",
+        "other": "{{ count }} comments"
+      },
+      "no_comments": "No comments yet."
+    },
+    "comments": {
+      "title": "Leave a comment",
+      "name": "Name",
+      "email": "Email",
+      "message": "Comment",
+      "post": "Post the comment",
+      "moderated": "Comments are checked before they appear.",
+      "success": "Thanks. Your comment is posted.",
+      "success_moderated": "Thanks. We will publish your comment shortly."
+    }
+  },
+  "sections": {
+    "header": {
+      "announcement": "Announcement",
+      "menu": "Main menu",
+      "cart_count": "Items in the basket"
+    },
+    "footer": {
+      "heading": "Sweet Castle Bakery",
+      "copyright": "Sweet Castle Bakery"
+    },
+    "hours": {
+      "open_now": "Open now",
+      "closed_now": "Closed",
+      "opens_at": "Opens {{ time }}",
+      "closes_at": "Closes {{ time }}"
+    }
+  },
+  "onboarding": {
+    "product_title": "Almond croissant",
+    "collection_title": "Croissants",
+    "article_title": "A morning in the bakery"
+  },
+  "shopify": {
+    "links": {
+      "title": "Shop"
+    }
+  },
+  "404": {
+    "title": "This page has wandered off",
+    "subtext": "The link may be old, or the page may have moved. The categories below are a good way back in.",
+    "cta": "Back to the shop"
+  },
+  "gift_cards": {
+    "issued": {
+      "title": "Here is your {{ value }} gift card for {{ shop }}",
+      "subtext": "Your gift card",
+      "gift_card_code": "Gift card code",
+      "shop_link": "Spend it",
+      "add_to_apple_wallet": "Add to Apple Wallet",
+      "qr_image_alt": "QR code for the gift card",
+      "remaining_html": "{{ balance }} left",
+      "expired": "This gift card has expired",
+      "expiration_date": "Expires on {{ expires_on }}"
+    }
+  }
+}

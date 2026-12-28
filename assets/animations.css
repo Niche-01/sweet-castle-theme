@@ -1,0 +1,583 @@
+/* animations.css — reveal states and ambient motion.
+   Everything here animates transform/opacity only, and collapses under
+   prefers-reduced-motion or the theme's "off" motion setting. */
+
+/* Resting states. Elements start visible for anyone without JS: the .js class is
+   set synchronously in <head>, so only a scripted page hides them first. */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(26px) scale(.985);
+}
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+  transition: opacity var(--dur-slow) var(--ease-enter),
+              transform var(--dur-slow) var(--ease-enter);
+}
+
+/* Display words rise out of a clip, so the line assembles rather than fades.
+   The wrapper does the clipping; the inner span does the moving. */
+.js [data-reveal-words] > .word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  /* Room for descenders, which a tight clip would otherwise shave off. */
+  padding-bottom: .12em;
+  margin-bottom: -.12em;
+}
+.js [data-reveal-words] > .word > i {
+  display: inline-block;
+  font-style: inherit;
+  transform: translateY(104%) rotate(2deg);
+  opacity: 0;
+}
+.js [data-reveal-words] > .word.is-visible > i {
+  transform: none;
+  opacity: 1;
+  transition: transform 860ms var(--ease-enter), opacity 520ms var(--ease-enter);
+  transition-delay: calc(min(var(--word-i, 0) * 78ms, 700ms));
+}
+
+/* Staggered siblings. motion.js assigns --i; the delay is capped so a long grid
+   never leaves the last tile waiting seconds. */
+.js [data-reveal] { transition-delay: calc(min(var(--i, 0) * 70ms, 560ms)); }
+
+/* Ambient drift on the warm wash. Slow, never looping fast enough to notice. */
+@media (prefers-reduced-motion: no-preference) {
+  .wash::before {
+    animation: wash-drift 27s var(--ease-hover) infinite alternate;
+    will-change: transform;
+  }
+  .announce__rule {
+    animation: rule-breathe 6s var(--ease-hover) infinite alternate;
+    transform-origin: center;
+  }
+}
+@keyframes wash-drift {
+  from { transform: translate3d(-2%, -1%, 0) rotate(-.6deg) scale(1.02); }
+  to   { transform: translate3d(2.5%, 1.5%, 0) rotate(.7deg) scale(1.06); }
+}
+@keyframes rule-breathe {
+  from { opacity: .32; transform: scaleX(.94); }
+  to   { opacity: .62; transform: scaleX(1); }
+}
+
+/* Paused when the tab is hidden or the section is off-screen; motion.js toggles
+   these, so an idle tab costs nothing. */
+.motion-paused *, .motion-paused *::before, .motion-paused *::after {
+  animation-play-state: paused !important;
+}
+
+/* Hero entrance: the poster settles rather than fades, matching the proofing idea. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .hero__poster { animation: hero-settle 1.6s var(--ease-enter) both; }
+}
+@keyframes hero-settle {
+  from { transform: scale(1.07); opacity: 0; }
+  to   { transform: scale(1);    opacity: 1; }
+}
+
+/* Mobile menu: links arrive in sequence so the overlay reads as one gesture. */
+.mobile-menu__nav > ul > li {
+  opacity: 0; transform: translateY(14px);
+}
+.mobile-menu.is-open .mobile-menu__nav > ul > li {
+  opacity: 1; transform: none;
+  transition: opacity 420ms var(--ease-enter) calc(var(--i, 0) * 55ms + 90ms),
+              transform 420ms var(--ease-enter) calc(var(--i, 0) * 55ms + 90ms);
+}
+
+/* The hard stop. Anything above becomes static here, with no exceptions. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .js [data-reveal],
+  .js [data-reveal-words] > .word,
+  .js [data-reveal-words] > .word > i,
+  .mobile-menu__nav > ul > li {
+    opacity: 1 !important; transform: none !important;
+  }
+  [data-magnetic] { transform: none !important; }
+}
+
+/* Same collapse when the merchant sets motion to off in the customiser. */
+.motion-off [data-reveal],
+.motion-off [data-reveal-words] > .word,
+.motion-off [data-reveal-words] > .word > i,
+.motion-off .mobile-menu__nav > ul > li {
+  opacity: 1 !important; transform: none !important; transition: none !important;
+}
+.motion-off [data-magnetic] { transform: none !important; }
+.motion-off .wash::before, .motion-off .announce__rule, .motion-off .hero__poster {
+  animation: none !important;
+}
+
+/* ===================================================================
+   Per-section motion. Each section below the hero gets its own way of
+   arriving plus one piece of living detail, all transform/opacity, all
+   paused off-screen by motion.js and all collapsed under the two
+   reduced-motion switches at the foot of this file.
+   =================================================================== */
+
+/* --- the travelling glaze edge ---------------------------------------
+   One primitive, every card: a thread of gold runs the border like glaze
+   setting on a tier. The angle is a registered custom property so it can
+   actually interpolate; without @property the conic gradient would jump. */
+@property --edge-a { syntax: '<angle>'; inherits: false; initial-value: 0turn; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .depth-card::after,
+  .js .review::after,
+  .js .chef__frame::after {
+    content: ''; position: absolute; inset: 0; z-index: 4;
+    border-radius: inherit; pointer-events: none; padding: 2.5px;
+    background: conic-gradient(from var(--edge-a),
+      rgb(var(--c-gold-rgb) / 0) 0 42%,
+      rgb(var(--c-gold-deep-rgb) / .55) 54%,
+      var(--c-gold) 64%,
+      #fff6e2 70%,
+      var(--c-gold) 76%,
+      rgb(var(--c-gold-deep-rgb) / .55) 86%,
+      rgb(var(--c-gold-rgb) / 0) 96%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+    opacity: 1;
+    animation: edge-travel 4.5s linear infinite;
+    animation-delay: calc(var(--i, 0) * -0.7s);   /* cards out of phase */
+    transition: opacity var(--dur-mid) var(--ease-hover);
+  }
+  /* On hover the thread brightens and quickens: the card answers the pointer. */
+  .js .depth-card:hover::after,
+  .js .depth-card:focus-within::after,
+  .js .review:hover::after {
+    animation-duration: 1.6s; filter: brightness(1.15);
+  }
+}
+@keyframes edge-travel { to { --edge-a: 1turn; } }
+.review, .chef__frame { position: relative; }
+
+/* --- story spine -----------------------------------------------------
+   The gold thread draws itself as the timeline crosses the viewport. No
+   listener: the scroll timeline scrubs scaleY directly. Browsers without
+   it get the full line, which is the correct still frame. */
+.story__chapters { position: relative; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .story__spine {
+      animation: spine-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 55% cover 70%;
+    }
+  }
+}
+@keyframes spine-draw {
+  from { transform: translateX(calc((var(--medal) + var(--sp-4)) * -1)) scaleY(0); }
+  to   { transform: translateX(calc((var(--medal) + var(--sp-4)) * -1)) scaleY(1); }
+}
+
+/* The medallion wears the same travelling glaze ring as the cards, and the
+   icon inside breathes so the chapter is never fully static. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .story__medal::after,
+  .js .visit__medal::after {
+    content: ''; position: absolute; inset: 0; border-radius: 50%;
+    padding: 1.5px; pointer-events: none;
+    background: conic-gradient(from var(--edge-a),
+      rgb(var(--c-gold-rgb) / 0) 0 44%,
+      var(--c-gold) 62%, #fff6e2 70%, var(--c-gold) 78%,
+      rgb(var(--c-gold-rgb) / 0) 96%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+    animation: edge-travel 5.5s linear infinite;
+    animation-delay: calc(var(--i, 0) * -1.1s);
+  }
+  .js .story__medal .icon { animation: medal-breathe 5s var(--ease-hover) infinite alternate;
+                            animation-delay: calc(var(--i, 0) * -.8s); }
+  /* The visit medallions keep their own per-subject motion, so only the ring
+     is shared; their delay still comes from --i so the rings stay out of phase. */
+  .js .visit__medal::after { animation-delay: calc(var(--i, 0) * -1.3s); }
+}
+@keyframes medal-breathe {
+  from { transform: scale(1) rotate(-3deg); }
+  to   { transform: scale(1.09) rotate(3deg); }
+}
+.motion-off .story__medal::after, .motion-off .story__medal .icon,
+.motion-off .visit__medal::after, .motion-off .visit__medal .icon { animation: none !important; }
+
+/* --- ribbon ----------------------------------------------------------
+   The track already runs. The sugar stars between phrases turn as it goes,
+   so the band has motion in two directions at once. */
+@media (prefers-reduced-motion: no-preference) {
+  .ribbon__sep { animation: sep-turn 11s linear infinite; }
+  .ribbon__item:nth-child(even) .ribbon__sep { animation-direction: reverse; }
+}
+@keyframes sep-turn {
+  from { transform: rotate(0deg)   scale(.9); }
+  50%  { transform: rotate(180deg) scale(1.15); }
+  to   { transform: rotate(360deg) scale(.9); }
+}
+
+/* --- categories ------------------------------------------------------
+   Tiles land rather than fade: each lifts in from below with a shade of
+   rotation, so the mosaic assembles tile by tile. */
+.js .cats__cell[data-reveal] {
+  transform: translateY(40px) scale(.94) rotate(-1.1deg);
+  transform-origin: 50% 100%;
+}
+.js .cats__cell[data-reveal]:nth-child(even) { rotate: 1.1deg; }
+.js .cats__cell[data-reveal].is-visible { transform: none; rotate: 0deg; }
+.js .cats__cell[data-reveal] { transition-property: opacity, transform, rotate; }
+
+/* --- signature rail --------------------------------------------------
+   Cards arrive from the right, the direction the rail travels, so dragging
+   and revealing feel like the same gesture. */
+.js .rail__item[data-reveal] { transform: translateX(44px) scale(.97); }
+.js .rail__item[data-reveal].is-visible { transform: none; }
+.js .rail__item[data-reveal] { transition-delay: calc(min(var(--i, 0) * 60ms, 420ms)); }
+
+/* --- our story -------------------------------------------------------
+   Prose from the left against the collage, which already drifts on the
+   scroll timeline. The filigree rule draws itself open. */
+.js .story__prose[data-reveal], .js .story__cta[data-reveal] { transform: translateX(-26px); }
+/* Chapters arrive one after the other from the spine side. */
+.js .story__chapter[data-reveal] { transform: translateX(-24px); }
+.js .story__chapter[data-reveal].is-visible { transform: none; }
+/* The medallion lands last and overshoots once, so the icon reads as arriving
+   rather than fading. */
+.js .story__chapter[data-reveal] .story__medal { transform: scale(.4) rotate(-25deg); opacity: 0; }
+.js .story__chapter[data-reveal].is-visible .story__medal {
+  transform: none; opacity: 1;
+  transition: transform 620ms var(--ease-pop, cubic-bezier(.22,1.4,.36,1)) 160ms,
+              opacity var(--dur-mid) ease 160ms;
+}
+/* Narrow screens rise instead of sliding: a sideways offset there pushes past
+   the left edge, which only body's overflow-x was hiding. */
+@media (width < 768px) {
+  .js .story__prose[data-reveal], .js .story__cta[data-reveal] { transform: translateY(22px); }
+}
+.js .story__prose[data-reveal].is-visible,
+.js .story__cta[data-reveal].is-visible { transform: none; }
+.js .story__chapter[data-reveal] .story__medal .icon { will-change: transform; }
+.js .story__rule[data-reveal] { transform: scaleX(0); transform-origin: 0 50%; }
+.js .story__rule[data-reveal].is-visible {
+  transform: none; transition: transform 900ms var(--ease-enter) 120ms, opacity 400ms linear;
+}
+
+/* --- why us ----------------------------------------------------------
+   The counted numbers snap up under their own labels, and each point's
+   icon keeps a slow breath so the row never sits dead. */
+.js .why__stat[data-reveal] { transform: translateY(18px); }
+.js .why__stat[data-reveal].is-visible { transform: none; }
+.js .why__num { display: inline-block; transform-origin: 0 100%; }
+.js .why__stat.is-visible .why__num { animation: num-pop 760ms var(--ease-enter) both; }
+@keyframes num-pop {
+  from { transform: translateY(.22em) scale(.86); opacity: 0; }
+  60%  { transform: translateY(0) scale(1.04); opacity: 1; }
+  to   { transform: none; opacity: 1; }
+}
+/* The icon chip is a live thing: the disc sends out a gold ring on a beat, and
+   the glyph inside rocks against it. Two layers, so the movement reads from
+   across the room rather than being a 4px nudge nobody notices. */
+.why__icon { position: relative; isolation: isolate; }
+.why__icon::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; z-index: -1;
+  border: 2px solid var(--c-gold-deep);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .why__icon {
+    animation: icon-bob 2.6s var(--ease-hover) infinite alternate;
+    animation-delay: calc(var(--i, 0) * -0.55s);
+  }
+  .why__icon::before {
+    animation: icon-ring 2.6s var(--ease-enter) infinite;
+    animation-delay: calc(var(--i, 0) * -0.55s);
+  }
+  .why__icon > svg {
+    animation: icon-rock 2.6s var(--ease-hover) infinite;
+    animation-delay: calc(var(--i, 0) * -0.55s);
+    transform-origin: 50% 70%;
+  }
+}
+@keyframes icon-bob {
+  from { transform: translateY(0)    scale(1); }
+  to   { transform: translateY(-9px) scale(1.07); }
+}
+@keyframes icon-ring {
+  0%        { transform: scale(1);    opacity: .85; }
+  70%, 100% { transform: scale(1.75); opacity: 0; }
+}
+@keyframes icon-rock {
+  0%, 100% { transform: rotate(-11deg); }
+  50%      { transform: rotate(11deg); }
+}
+
+/* --- chefs -----------------------------------------------------------
+   The portrait is uncovered from the base of its arch instead of fading,
+   which suits a frame shaped like a window. */
+.js .chefs__item[data-reveal] { transform: none; }
+.js .chefs__item[data-reveal] .chef__frame {
+  clip-path: inset(0 0 100% 0); transform: scale(1.04);
+  transition: clip-path 900ms var(--ease-enter), transform 900ms var(--ease-enter);
+  transition-delay: calc(min(var(--i, 0) * 110ms, 440ms));
+}
+.js .chefs__item[data-reveal].is-visible .chef__frame {
+  clip-path: inset(0 0 0 0); transform: none;
+}
+
+/* --- gallery strip ---------------------------------------------------
+   Cells already drift on the scroll timeline; on arrival they also unclench
+   from a slight zoom, alternating direction down the strip. */
+.js .gstrip__cell[data-reveal] { transform: scale(.93) translateY(24px); }
+.js .gstrip__cell[data-reveal]:nth-child(odd) { transform: scale(.93) translateY(-24px); }
+.js .gstrip__cell[data-reveal].is-visible { transform: none; }
+
+/* --- reviews ---------------------------------------------------------
+   Quote cards tilt up off the page, and the opening mark floats. */
+.js .rail__item--review[data-reveal] { transform: translateY(30px) rotate(-1.4deg); }
+.js .rail__item--review[data-reveal]:nth-child(even) { rotate: 2.8deg; }
+.js .rail__item--review[data-reveal].is-visible { transform: none; rotate: 0deg; }
+@media (prefers-reduced-motion: no-preference) {
+  .review__mark { display: inline-block;
+                  animation: mark-float 6s var(--ease-hover) infinite alternate;
+                  animation-delay: calc(var(--i, 0) * -.9s); }
+  /* The stars light along the row the first time the card is seen. */
+  .rail__item--review.is-visible .review__star {
+    animation: star-light 520ms var(--ease-enter) both;
+    animation-delay: calc(var(--i, 0) * 60ms + var(--star-i, 0) * 90ms + 260ms);
+  }
+}
+@keyframes mark-float {
+  from { transform: translateY(0) rotate(0deg); }
+  to   { transform: translateY(-7px) rotate(-4deg); }
+}
+@keyframes star-light {
+  from { transform: scale(.4) rotate(-25deg); opacity: 0; }
+  to   { transform: none; opacity: 1; }
+}
+
+/* --- blog teasers ----------------------------------------------------
+   The photograph settles out of an over-zoom as the card arrives, so the
+   image is the thing that moves rather than the box. */
+.js .teasers__grid > [data-reveal] { transform: translateY(32px); }
+.js .teasers__grid > [data-reveal].is-visible { transform: none; }
+.js .teasers__grid > [data-reveal] .teaser__media img {
+  transform: scale(1.14);
+  transition: transform 1100ms var(--ease-enter);
+  transition-delay: calc(min(var(--i, 0) * 70ms, 420ms));
+}
+.js .teasers__grid > [data-reveal].is-visible .teaser__media img { transform: scale(1.02); }
+/* The title underlines itself on hover, left to right. */
+.teaser__title { position: relative; display: inline-block; }
+.teaser__title::after {
+  content: ''; position: absolute; left: 0; bottom: -.12em; width: 100%; height: 1px;
+  background: var(--c-gold-deep); transform: scaleX(0); transform-origin: 0 50%;
+  transition: transform var(--dur-mid) var(--ease-hover);
+}
+.teaser:hover .teaser__title::after, .teaser:focus-within .teaser__title::after {
+  transform: scaleX(1);
+}
+
+/* --- contact ---------------------------------------------------------
+   The checklist and the quick routes arrive after the heading, and the form's
+   fields step in one at a time rather than the card appearing all at once. */
+.js .contact__aside[data-reveal], .js .contact__quick[data-reveal] { transform: translateY(16px); }
+.js .contact__aside[data-reveal].is-visible,
+.js .contact__quick[data-reveal].is-visible { transform: none; }
+.js .contact__form-wrap[data-reveal] > form > * { opacity: 0; transform: translateY(12px); }
+.js .contact__form-wrap[data-reveal].is-visible > form > * {
+  opacity: 1; transform: none;
+  transition: opacity 420ms var(--ease-enter) calc(var(--f, 0) * 60ms + 120ms),
+              transform 420ms var(--ease-enter) calc(var(--f, 0) * 60ms + 120ms);
+}
+.js .contact__form-wrap[data-reveal] > form > *:nth-child(1) { --f: 0; }
+.js .contact__form-wrap[data-reveal] > form > *:nth-child(2) { --f: 1; }
+.js .contact__form-wrap[data-reveal] > form > *:nth-child(3) { --f: 2; }
+.js .contact__form-wrap[data-reveal] > form > *:nth-child(4) { --f: 3; }
+.js .contact__form-wrap[data-reveal] > form > *:nth-child(5) { --f: 4; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .contact__quick-item .icon { transition: transform var(--dur-fast) var(--ease-hover); }
+  .js .contact__quick-item:hover .icon { transform: scale(1.12); }
+}
+
+/* --- visit us --------------------------------------------------------
+   The map arch opens from its own centre; the hours rows step in one line
+   at a time, which is how a list is read. */
+.js .visit__shot[data-reveal] { transform: scale(.94); }
+.js .visit__shot[data-reveal].is-visible { transform: none; }
+/* Each card rises on its own beat, and its medallion lands a moment later with
+   one overshoot, the same arrival the story chapters use. */
+.js .visit__card[data-reveal] { transform: translateY(18px); }
+.js .visit__card[data-reveal].is-visible { transform: none; }
+.js .visit__card[data-reveal] .visit__medal { transform: scale(.4) rotate(-20deg); opacity: 0; }
+.js .visit__card[data-reveal].is-visible .visit__medal {
+  transform: none; opacity: 1;
+  transition: transform 560ms var(--ease-pop, cubic-bezier(.22,1.4,.36,1)) 140ms,
+              opacity var(--dur-mid) ease 140ms;
+}
+
+/* --- the two hard stops, extended to everything added above ----------- */
+@media (prefers-reduced-motion: reduce) {
+  .js .cats__cell[data-reveal], .js .rail__item[data-reveal],
+  .js .story__prose[data-reveal], .js .story__cta[data-reveal],
+  .js .story__chapter[data-reveal], .js .story__chapter[data-reveal] .story__medal,
+  .js .story__rule[data-reveal], .js .why__stat[data-reveal],
+  .js .gstrip__cell[data-reveal], .js .teasers__grid > [data-reveal],
+  .js .contact__aside[data-reveal], .js .contact__quick[data-reveal],
+  .js .contact__form-wrap[data-reveal] > form > *,
+  .js .visit__shot[data-reveal], .js .visit__card[data-reveal],
+  .js .visit__card[data-reveal] .visit__medal, .js .visit__actions[data-reveal] {
+    opacity: 1 !important; transform: none !important; rotate: 0deg !important;
+  }
+  .js .chefs__item[data-reveal] .chef__frame { clip-path: none !important; }
+  .js .teasers__grid > [data-reveal] .teaser__media img { transform: none !important; }
+}
+.motion-off .cats__cell[data-reveal], .motion-off .rail__item[data-reveal],
+.motion-off .story__prose[data-reveal], .motion-off .story__cta[data-reveal],
+.motion-off .story__chapter[data-reveal], .motion-off .story__chapter[data-reveal] .story__medal,
+.motion-off .story__rule[data-reveal], .motion-off .why__stat[data-reveal],
+.motion-off .gstrip__cell[data-reveal], .motion-off .teasers__grid > [data-reveal],
+.motion-off .contact__aside[data-reveal], .motion-off .contact__quick[data-reveal],
+.motion-off .contact__form-wrap[data-reveal] > form > *,
+.motion-off .visit__shot[data-reveal], .motion-off .visit__card[data-reveal],
+.motion-off .visit__card[data-reveal] .visit__medal, .motion-off .visit__actions[data-reveal] {
+  opacity: 1 !important; transform: none !important; rotate: 0deg !important;
+  transition: none !important;
+}
+.motion-off .chefs__item[data-reveal] .chef__frame { clip-path: none !important;
+                                                     transform: none !important; }
+.motion-off .teasers__grid > [data-reveal] .teaser__media img { transform: none !important; }
+.motion-off .depth-card::after, .motion-off .review::after,
+.motion-off .chef__frame::after, .motion-off .why__icon,
+.motion-off .review__mark, .motion-off .review__star,
+.motion-off .ribbon__sep { animation: none !important; }
+
+/* --- every section heading draws its own rule -------------------------
+   A short gold stroke under each h2, drawn left to right once the words
+   have finished rising. One rule for the whole page, no extra markup. */
+/* The padding is what the stroke sits in, so it never lands on the sentence
+   underneath the heading. */
+.js h2[data-reveal-words] { position: relative; padding-bottom: .42em; }
+.js h2[data-reveal-words]::after {
+  content: ''; position: absolute; left: 0; bottom: .1em;
+  width: 3.5rem; height: 2px; border-radius: 2px;
+  background: linear-gradient(90deg, var(--c-gold-deep), var(--c-gold-pale));
+  transform: scaleX(0); transform-origin: 0 50%;
+}
+.js h2[data-reveal-words].is-visible::after {
+  transform: none;
+  transition: transform 720ms var(--ease-enter) 420ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  .js h2[data-reveal-words]::after { transform: none !important; }
+}
+.motion-off h2[data-reveal-words]::after {
+  transform: none !important; transition: none !important;
+}
+
+/* ===================================================================
+   Loud pass. Everything below is motion meant to be noticed from across
+   the room, not detail you find by looking for it.
+   =================================================================== */
+
+/* --- the contact icons each move the way their subject moves ----------
+   The pin drops, the clock's glyph turns like a hand, the phone rings,
+   the envelope lifts its flap. Four icons, four different motions, so the
+   column reads as alive rather than as one effect applied four times. */
+@media (prefers-reduced-motion: no-preference) {
+  .visit__card:nth-child(1) .visit__medal .icon { animation: pin-drop   2.8s var(--ease-enter) infinite; }
+  .visit__card:nth-child(2) .visit__medal .icon { animation: hand-turn 6s linear infinite;
+                                                  transform-origin: 50% 50%; }
+  .visit__card:nth-child(3) .visit__medal .icon { animation: ring-shake 3.4s var(--ease-hover) infinite; }
+  .visit__card:nth-child(4) .visit__medal .icon { animation: mail-lift  3s   var(--ease-hover) infinite alternate; }
+}
+@keyframes pin-drop {
+  0%, 60%, 100% { transform: translateY(0); }
+  70%           { transform: translateY(-10px); }
+  82%           { transform: translateY(0) scaleY(.88); }
+  90%           { transform: translateY(0) scaleY(1); }
+}
+@keyframes hand-turn { to { transform: rotate(360deg); } }
+@keyframes ring-shake {
+  0%, 72%, 100%      { transform: rotate(0deg); }
+  76%, 84%, 92%      { transform: rotate(-14deg); }
+  80%, 88%, 96%      { transform: rotate(14deg); }
+}
+@keyframes mail-lift {
+  from { transform: translateY(0)    rotate(0deg); }
+  to   { transform: translateY(-6px) rotate(-6deg); }
+}
+
+/* --- the rail arrows invite a push ------------------------------------ */
+@media (prefers-reduced-motion: no-preference) {
+  .sig__nav .rail__btn:not([disabled]) {
+    animation: btn-nudge 2.2s var(--ease-hover) infinite;
+  }
+  .sig__nav .rail__btn:nth-child(2) { animation-delay: 1.1s; }
+}
+@keyframes btn-nudge {
+  0%, 70%, 100% { transform: translateX(0);   box-shadow: 0 0 0 0 rgb(var(--c-gold-rgb) / .5); }
+  80%           { transform: translateX(3px); box-shadow: 0 0 0 9px rgb(var(--c-gold-rgb) / 0); }
+}
+
+/* --- category tiles: a light sweeps the photograph --------------------- */
+.cat-card__body { position: relative; overflow: hidden; }
+.cat-card__body::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(100deg, transparent 38%,
+              rgb(255 255 255 / .85) 50%, transparent 62%);
+  transform: translateX(-120%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cat-card__body::after {
+    animation: tile-sweep 5.5s var(--ease-hover) infinite;
+    animation-delay: calc(var(--i, 0) * -0.45s);
+  }
+}
+@keyframes tile-sweep {
+  0%, 62%, 100% { transform: translateX(-120%); }
+  86%           { transform: translateX(120%); }
+}
+
+/* --- the quote mark actually swings ------------------------------------ */
+@keyframes mark-float {
+  0%, 100% { transform: translateY(0)     rotate(-6deg) scale(1); }
+  50%      { transform: translateY(-13px) rotate(8deg)  scale(1.12); }
+}
+.review__mark { animation-duration: 3.4s !important;
+                animation-direction: normal !important; }
+
+/* --- the ribbon stars turn twice as fast ------------------------------- */
+.ribbon__sep { animation-duration: 5s !important; }
+
+/* --- a scroll progress line across the top ----------------------------- */
+/* Driven by the scroll timeline, so there is no listener and no rAF: the
+   browser scrubs it. Browsers without it simply have no line. */
+.progress-line {
+  position: fixed; inset-block-start: 0; inset-inline: 0; height: 3px; z-index: 70;
+  background: linear-gradient(90deg, var(--c-gold-deep), var(--c-gold), var(--c-gold-pale));
+  transform: scaleX(0); transform-origin: 0 50%; pointer-events: none;
+}
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .progress-line {
+      animation: progress-grow linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+@keyframes progress-grow { to { transform: scaleX(1); } }
+.motion-off .progress-line { display: none; }
+@media (prefers-reduced-motion: reduce) { .progress-line { display: none; } }
+
+.motion-off .visit__icon, .motion-off .visit__icon svg,
+.motion-off .sig__nav .rail__btn, .motion-off .cat-card__body::after,
+.motion-off .why__icon, .motion-off .why__icon::before,
+.motion-off .why__icon > svg { animation: none !important; transform: none !important; }

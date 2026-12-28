@@ -1,0 +1,88 @@
+{%- comment -%}
+  Category grid. Cells are sized by position rather than uniformly, so the grid has
+  rhythm instead of 14 identical tiles. Each card gets the depth treatment
+  (assets/depth-card.js) and an arched top edge, the castle-window motif.
+{%- endcomment -%}
+{%- liquid
+  assign list = section.settings.collections
+  if list == blank
+    assign list = collections
+  endif
+-%}
+
+<section class="section cats wash" data-section="categories">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 data-reveal-words>{{ section.settings.heading }}</h2>
+      {%- if section.settings.body != blank -%}
+        <p class="lede" data-reveal>{{ section.settings.body }}</p>
+      {%- endif -%}
+    </div>
+
+    <ul class="cats__grid" role="list">
+      {%- for block in section.blocks -%}
+        {%- assign c = collections[block.settings.collection] -%}
+        {%- comment -%} Skip categories that do not exist yet or have nothing on sale (e.g. Scones before launch). {%- endcomment -%}
+        {%- if c == blank or c.products_count == 0 -%}{%- continue -%}{%- endif -%}
+        <li class="cats__cell cats__cell--{{ block.settings.size }}"
+            style="--i: {{ forloop.index0 }}" data-reveal>
+          <a class="cat-card depth-card arch" href="{{ c.url }}" data-depth>
+            <span class="depth-card__media">
+              {%- if c.featured_image -%}
+                <img src="{{ c.featured_image | image_url: width: 800 }}"
+                     srcset="{{ c.featured_image | image_url: width: 400 }} 400w,
+                             {{ c.featured_image | image_url: width: 800 }} 800w,
+                             {{ c.featured_image | image_url: width: 1200 }} 1200w"
+                     sizes="(width >= 1024px) 32vw, (width >= 768px) 48vw, 92vw"
+                     width="800" height="800" loading="lazy" decoding="async"
+                     alt="{{ c.title }}">
+              {%- else -%}
+                {{ c.title | placeholder_svg_tag: 'depth-card__placeholder' }}
+              {%- endif -%}
+            </span>
+            <span class="depth-card__sheen" aria-hidden="true"></span>
+            <span class="cat-card__body">
+              <span class="cat-card__title">{{ c.title }}</span>
+              {%- if c.products_count > 0 -%}
+                <span class="cat-card__count tabular">
+                  {{ 'collections.general.items_with_count' | t: count: c.products_count }}
+                </span>
+              {%- endif -%}
+            </span>
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Category grid",
+  "tag": "section",
+  "max_blocks": 16,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading",
+      "default": "Choose your best category" },
+    { "type": "textarea", "id": "body", "label": "Short paragraph",
+      "default": "Fourteen counters, from the croissant case to the macaron tower." }
+  ],
+  "blocks": [
+    {
+      "type": "category", "name": "Category",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Category" },
+        {
+          "type": "select", "id": "size", "label": "Tile size", "default": "sm",
+          "options": [
+            { "value": "sm", "label": "Small" },
+            { "value": "md", "label": "Medium" },
+            { "value": "lg", "label": "Large" }
+          ]
+        }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Category grid", "blocks": [{ "type": "category" }] }]
+}
+{% endschema %}

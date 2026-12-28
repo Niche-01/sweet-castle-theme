@@ -1,0 +1,37 @@
+{%- comment -%}
+  Description, ingredients and allergens. Native details/summary: it is keyboard
+  accessible and searchable in-page without any script.
+{%- endcomment -%}
+<div class="acc">
+  {%- if product.description != blank -%}
+    <details class="acc__item" open>
+      <summary class="acc__head">
+        <span>{{ 'products.product.description' | t }}</span>
+        <span class="acc__chev" aria-hidden="true">{% render 'icon', name: 'chevron-down', size: 18 %}</span>
+      </summary>
+      <div class="acc__body rte">{{ product.description }}</div>
+    </details>
+  {%- endif -%}
+
+  {%- if section.settings.allergens != blank -%}
+    <details class="acc__item">
+      <summary class="acc__head">
+        <span>{{ 'products.product.allergens' | t }}</span>
+        <span class="acc__chev" aria-hidden="true">{% render 'icon', name: 'chevron-down', size: 18 %}</span>
+      </summary>
+      <div class="acc__body rte">{{ section.settings.allergens }}</div>
+    </details>
+  {%- endif -%}
+
+  <details class="acc__item">
+    <summary class="acc__head">
+      <span>{{ 'products.product.pickup_only' | t }}</span>
+      <span class="acc__chev" aria-hidden="true">{% render 'icon', name: 'chevron-down', size: 18 %}</span>
+    </summary>
+    <div class="acc__body rte">
+      <p>{{ settings.address }}</p>
+      <p class="tabular">{{ settings.hours | newline_to_br }}</p>
+      <p><a href="tel:{{ settings.phone | remove: ' ' | remove: '(' | remove: ')' | remove: '-' }}">{{ settings.phone }}</a></p>
+    </div>
+  </details>
+</div>

@@ -1,0 +1,20 @@
+{%- comment -%}
+  Saved items. Rendered from localStorage on the client, because the old site's
+  wishlist was never tied to an account. The empty state is the first thing
+  painted, so nothing flashes.
+{%- endcomment -%}
+<section class="section wishlist" data-section="wishlist">
+  <div class="wrap">
+    <h1>{{ 'products.wishlist.title' | t }}</h1>
+    <ul class="collection__grid" role="list" data-wishlist-grid hidden></ul>
+    <div class="empty" data-wishlist-empty>
+      <h2 class="empty__title">{{ 'products.wishlist.empty' | t }}</h2>
+      <a class="btn btn--gold" href="{{ routes.all_products_collection_url }}">
+        <span>{{ 'general.continue_shopping' | t }}</span>
+      </a>
+    </div>
+  </div>
+</section>
+{% schema %}
+{ "name": "Saved items", "tag": "section", "settings": [] }
+{% endschema %}

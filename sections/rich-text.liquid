@@ -1,0 +1,24 @@
+{%- comment -%}
+  Rich text. A single focused column: headline above, body below, capped at a
+  comfortable measure. No split header.
+{%- endcomment -%}
+<section class="section richtext" data-section="rich-text">
+  <div class="wrap richtext__inner">
+    {%- if section.settings.heading != blank -%}
+      <h2 data-reveal-words>{{ section.settings.heading }}</h2>
+    {%- endif -%}
+    <span class="filigree richtext__rule" aria-hidden="true" data-reveal></span>
+    <div class="rte richtext__body" data-reveal>{{ section.settings.body }}</div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Rich text",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "richtext", "id": "body", "label": "Body" }
+  ],
+  "presets": [{ "name": "Rich text" }]
+}
+{% endschema %}

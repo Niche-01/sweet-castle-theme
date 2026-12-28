@@ -1,0 +1,130 @@
+{%- comment -%}
+  Sweet Castle stories: a row of vertical video reels (client guidelines, section 8:
+  "use video on the homepage where it fits").
+
+  - Nothing is downloaded until a visitor taps play (preload="none"), so the homepage
+    stays fast; the poster frame is a small image.
+  - Plays with sound only on tap, never autoplays with sound; starting one video
+    pauses any other.
+  - Each block takes a video from Shopify Files (theme editor), or, failing that,
+    a direct video URL plus a poster image.
+{%- endcomment -%}
+{{ 'video-stories.css' | asset_url | stylesheet_tag }}
+
+<section class="section vstories" data-section="video-stories">
+  <div class="wrap">
+    <div class="section-head">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="eyebrow" data-reveal>{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+      <h2 data-reveal-words>{{ section.settings.heading }}</h2>
+      {%- if section.settings.body != blank -%}
+        <p class="lede" data-reveal>{{ section.settings.body }}</p>
+      {%- endif -%}
+    </div>
+
+    <ul class="vstories__list" role="list">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign v = block.settings.video
+          assign src = blank
+          assign poster = blank
+          if v != blank
+            comment
+              Shopify serves an MP4 (plus an HLS stream); use the MP4, which every browser plays.
+            endcomment
+            for s in v.sources
+              if s.mime_type == 'video/mp4'
+                assign src = s.url
+                break
+              endif
+            endfor
+            if src == blank
+              assign src = v.sources.first.url
+            endif
+            assign poster = v.preview_image | image_url: width: 720
+          else
+            assign src = block.settings.video_url
+          endif
+          if block.settings.poster != blank
+            assign poster = block.settings.poster | image_url: width: 720
+          endif
+        -%}
+        {%- if src == blank -%}{%- continue -%}{%- endif -%}
+        <li class="vstories__item" data-reveal style="--i: {{ forloop.index0 }}" {{ block.shopify_attributes }}>
+          <figure class="vstory" data-vstory>
+            <div class="vstory__frame">
+              <video class="vstory__video" preload="none" playsinline
+                     {% if poster != blank %}poster="{{ poster }}"{% endif %}
+                     aria-label="{{ block.settings.title | escape }}">
+                <source src="{{ src }}" type="video/mp4">
+              </video>
+              <button class="vstory__play" type="button" data-vstory-play
+                      aria-label="Play video: {{ block.settings.title | escape }}">
+                <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" focusable="false">
+                  <path d="M8 5.5v13l11-6.5z" fill="currentColor"/>
+                </svg>
+              </button>
+            </div>
+            <figcaption class="vstory__caption">
+              <span class="vstory__title">{{ block.settings.title }}</span>
+              {%- if block.settings.subtitle != blank -%}
+                <span class="vstory__sub">{{ block.settings.subtitle }}</span>
+              {%- endif -%}
+            </figcaption>
+          </figure>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+<script>
+  (() => {
+    const root = document.currentScript.previousElementSibling;
+    const all = () => root.querySelectorAll('.vstory__video');
+    root.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-vstory-play]');
+      if (!btn) return;
+      const story = btn.closest('[data-vstory]');
+      const video = story.querySelector('video');
+      all().forEach((v) => { if (v !== video) v.pause(); });
+      video.controls = true;
+      story.classList.add('is-playing');
+      video.play().catch(() => {});
+    });
+    root.addEventListener('play', (e) => {
+      all().forEach((v) => { if (v !== e.target) v.pause(); });
+    }, true);
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Video stories",
+  "tag": "div",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "From our kitchen" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Sweet Castle stories" },
+    { "type": "textarea", "id": "body", "label": "Text",
+      "default": "Meet the people behind the counter, and see what makes a visit feel like royalty." }
+  ],
+  "blocks": [
+    {
+      "type": "story", "name": "Video",
+      "settings": [
+        { "type": "video", "id": "video", "label": "Video",
+          "info": "Upload to Content → Files first. Vertical (9:16) MP4, compressed to under ~15 MB." },
+        { "type": "text", "id": "video_url", "label": "Or a direct MP4 link",
+          "info": "Used only when no video is picked above." },
+        { "type": "image_picker", "id": "poster", "label": "Poster image",
+          "info": "Shown before play. Defaults to the video's own preview." },
+        { "type": "text", "id": "title", "label": "Title", "default": "The Sweet Castle experience" },
+        { "type": "text", "id": "subtitle", "label": "Subtitle" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Video stories" }]
+}
+{% endschema %}

@@ -1,0 +1,54 @@
+{%- comment -%}
+  Homepage catering band (client guidelines, section 9: catering must be easy to find
+  from the homepage). Photo on one side, short pitch and two routes on the other.
+{%- endcomment -%}
+{{ 'catering.css' | asset_url | stylesheet_tag }}
+
+<section class="section cband" data-section="catering-band">
+  <div class="wrap cband__grid">
+    <div class="cband__media" data-reveal>
+      {% render 'catering-img', image: section.settings.image, fallback: 'catering-band.jpg',
+         alt: 'A Sweet Castle catering table with cakes, sandwiches and candles.',
+         sizes: '(width >= 900px) 44vw, 92vw', class: 'cband__img' %}
+    </div>
+    <div class="cband__copy">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="eyebrow" data-reveal>{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+      <h2 data-reveal-words>{{ section.settings.heading }}</h2>
+      {%- if section.settings.body != blank -%}
+        <p class="lede" data-reveal>{{ section.settings.body }}</p>
+      {%- endif -%}
+      <ul class="cband__types" role="list" data-reveal>
+        <li>{% render 'icon', name: 'sparkle', size: 18 %} Weddings</li>
+        <li>{% render 'icon', name: 'users', size: 18 %} Offices</li>
+        <li>{% render 'icon', name: 'calendar', size: 18 %} Birthdays, showers and events</li>
+      </ul>
+      <div class="catering__ctas" data-reveal>
+        <a class="btn btn--gold" href="{{ section.settings.link | default: '/pages/catering' }}">
+          <span>{{ section.settings.button_label }}</span>
+          {% render 'icon', name: 'arrow-right', size: 18 %}
+        </a>
+        {% render 'whatsapp-link' %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Catering band",
+  "tag": "div",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Photo",
+      "info": "Until one is chosen, a real Sweet Castle catering photo bundled with the theme is used." },
+    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "Catering" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Let us cater your next celebration" },
+    { "type": "textarea", "id": "body", "label": "Text",
+      "default": "Weddings, office events, birthdays and showers. Tell us what you want, with gluten-free, vegan and halal options available, and we will build it around you." },
+    { "type": "text", "id": "button_label", "label": "Button", "default": "Plan your event" },
+    { "type": "url", "id": "link", "label": "Button link", "info": "Defaults to /pages/catering." }
+  ],
+  "presets": [{ "name": "Catering band" }]
+}
+{% endschema %}

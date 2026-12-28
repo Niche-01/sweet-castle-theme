@@ -1,0 +1,80 @@
+{%- comment -%}
+  Product card. Used by the carousel, collection grid, search and related products.
+  Accepts: product, (optional) size.
+{%- endcomment -%}
+{%- liquid
+  assign v = product.selected_or_first_available_variant
+  assign ratio = settings.card_image_ratio | default: 'square'
+-%}
+<article class="pcard depth-card" data-depth>
+  <a class="pcard__link" href="{{ product.url }}" aria-labelledby="pc-{{ product.id }}-t">
+    <span class="depth-card__media pcard__media pcard__media--{{ ratio }}">
+      {%- if product.featured_image -%}
+        <img src="{{ product.featured_image | image_url: width: 800 }}"
+             srcset="{{ product.featured_image | image_url: width: 400 }} 400w,
+                     {{ product.featured_image | image_url: width: 800 }} 800w,
+                     {{ product.featured_image | image_url: width: 1200 }} 1200w"
+             sizes="(width >= 1024px) 24vw, (width >= 768px) 40vw, 72vw"
+             width="800" height="800" loading="lazy" decoding="async"
+             alt="{{ product.featured_image.alt | default: product.title | escape }}">
+      {%- else -%}
+        {{ product.title | placeholder_svg_tag: 'depth-card__placeholder' }}
+      {%- endif -%}
+      <span class="depth-card__sheen" aria-hidden="true"></span>
+    </span>
+  </a>
+
+  {%- if product.available == false -%}
+    <span class="pcard__flag">{{ 'products.product.sold_out' | t }}</span>
+  {%- elsif v.compare_at_price > v.price -%}
+    <span class="pcard__flag pcard__flag--sale">{{ 'products.product.on_sale' | t }}</span>
+  {%- endif -%}
+
+  {%- if settings.card_wishlist -%}
+    <button class="pcard__heart" type="button" data-wishlist-toggle="{{ product.handle }}"
+            aria-pressed="false" aria-label="{{ 'products.wishlist.add' | t }}">
+      {% render 'icon', name: 'heart', size: 18 %}
+    </button>
+  {%- endif -%}
+
+  <div class="pcard__body">
+    <h3 class="pcard__title" id="pc-{{ product.id }}-t">
+      <a href="{{ product.url }}">{{ product.title }}</a>
+    </h3>
+
+    {% render 'dietary-badges', product: product, size: 'sm' %}
+
+    <p class="pcard__price tabular">
+      {%- if product.price_varies -%}
+        {%- comment -%}
+          money has to be applied to the price before it reaches t: a filter
+          chained after t formats the finished sentence, not the number in it.
+        {%- endcomment -%}
+        {%- assign from_price = product.price_min | money -%}
+        {{ 'products.product.from_price' | t: price: from_price }}
+      {%- elsif product.price > 0 -%}
+        {{ product.price | money }}
+        {%- if v.compare_at_price > v.price -%}
+          <s class="pcard__was">{{ v.compare_at_price | money }}</s>
+        {%- endif -%}
+      {%- else -%}
+        <span class="dim">{{ 'products.product.view_details' | t }}</span>
+      {%- endif -%}
+    </p>
+
+    {%- if settings.card_quick_add and product.available and product.price > 0 -%}
+      {%- if product.has_only_default_variant -%}
+        <form action="{{ routes.cart_add_url }}" method="post" data-quick-add>
+          <input type="hidden" name="id" value="{{ v.id }}">
+          <button class="btn btn--gold btn--sm btn--block" type="submit">
+            <span>{{ 'products.product.quick_add' | t }}</span>
+          </button>
+        </form>
+      {%- else -%}
+        <a class="btn btn--ghost btn--sm btn--block" href="{{ product.url }}">
+          <span>{{ 'products.product.view_details' | t }}</span>
+        </a>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</article>

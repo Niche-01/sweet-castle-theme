@@ -1,0 +1,146 @@
+{%- comment -%}
+  Contact.
+
+  The copy column used to repeat the address, hours and phone that the "Find the
+  shop" section already carries further down the same page, so it has been given
+  the job the form cannot do instead: say what to put in the message, and offer
+  the faster routes for people who would rather not type at all.
+
+  The form itself asks what the enquiry is about, because a cake order and a
+  masterclass question need different answers, and Shopify passes any
+  contact[...] field straight through into the notification email.
+{%- endcomment -%}
+{%- liquid
+  assign tel = settings.phone | remove: ' ' | remove: '(' | remove: ')' | remove: '-'
+-%}
+<section class="section contact" data-section="contact">
+  <div class="wrap contact__grid">
+
+    <div class="contact__copy">
+      <h1 data-reveal-words>{{ section.settings.heading }}</h1>
+      <span class="filigree contact__rule" aria-hidden="true" data-reveal></span>
+      {%- if section.settings.body != blank -%}
+        <p class="lede" data-reveal>{{ section.settings.body }}</p>
+      {%- endif -%}
+
+      <p class="contact__status" data-open-now
+         data-hours="{{ settings.hours | escape }}" hidden>
+        <span class="visit__dot" aria-hidden="true"></span>
+        <span data-open-now-text></span>
+      </p>
+
+      {%- if section.settings.checklist != blank -%}
+        <div class="contact__aside" data-reveal>
+          <h2 class="contact__aside-h">
+            <span class="contact__aside-mark" aria-hidden="true">
+              {% render 'icon', name: 'check', size: 18 %}
+            </span>
+            {{ section.settings.checklist_heading }}
+          </h2>
+          <div class="contact__checklist rte">{{ section.settings.checklist }}</div>
+        </div>
+      {%- endif -%}
+
+      <div class="contact__quick" data-reveal>
+        {%- if settings.phone != blank -%}
+          <a class="contact__quick-item" href="tel:{{ tel }}">
+            <span class="contact__quick-mark" aria-hidden="true">{% render 'icon', name: 'phone', size: 20 %}</span>
+            <span class="contact__quick-text">
+              <span class="contact__quick-label">Call the shop</span>
+              <span class="contact__quick-value">{{ settings.phone }}</span>
+            </span>
+          </a>
+        {%- endif -%}
+        {%- if settings.email != blank -%}
+          <a class="contact__quick-item" href="mailto:{{ settings.email }}">
+            <span class="contact__quick-mark" aria-hidden="true">{% render 'icon', name: 'mail', size: 20 %}</span>
+            <span class="contact__quick-text">
+              <span class="contact__quick-label">Email us</span>
+              <span class="contact__quick-value">{{ settings.email }}</span>
+            </span>
+          </a>
+        {%- endif -%}
+        {%- if settings.instagram != blank -%}
+          <a class="contact__quick-item" href="{{ settings.instagram }}" target="_blank" rel="noopener">
+            <span class="contact__quick-mark" aria-hidden="true">{% render 'icon', name: 'instagram', size: 20 %}</span>
+            <span class="contact__quick-text">
+              <span class="contact__quick-label">Message on Instagram</span>
+              <span class="contact__quick-value">@sweet_castle_bakery</span>
+            </span>
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <div class="contact__form-wrap" data-reveal>
+      {%- form 'contact', novalidate: 'novalidate' -%}
+        {% render 'form-errors', form: form %}
+        {%- if form.posted_successfully? -%}
+          <p class="note note--good" role="status">Thanks. We will reply as soon as we can.</p>
+        {%- endif -%}
+
+        <div class="contact__pair">
+          <div class="field">
+            <label class="field__label" for="c-name">Name</label>
+            <input class="field__input" id="c-name" type="text" name="contact[name]"
+                   autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label class="field__label" for="c-email">Email</label>
+            <input class="field__input" id="c-email" type="email" name="contact[email]"
+                   autocomplete="email" required>
+          </div>
+        </div>
+
+        <div class="contact__pair">
+          <div class="field">
+            <label class="field__label" for="c-phone">Phone <span class="field__opt">optional</span></label>
+            <input class="field__input" id="c-phone" type="tel" name="contact[phone]"
+                   autocomplete="tel">
+          </div>
+          <div class="field">
+            <label class="field__label" for="c-about">What is it about?</label>
+            <select class="field__input" id="c-about" name="contact[about]">
+              <option>Cake order</option>
+              <option>Catering or corporate order</option>
+              <option>High tea booking</option>
+              <option>Masterclass</option>
+              <option>Allergens and ingredients</option>
+              <option>Something else</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="c-body">Message</label>
+          <textarea class="field__input" id="c-body" name="contact[body]" rows="6" required
+                    placeholder="Date you need it for, how many people, flavours, anything we should avoid."></textarea>
+        </div>
+
+        <button class="btn btn--gold btn--block" type="submit"><span>Send</span></button>
+        <p class="field__help contact__smallprint">
+          We usually reply the same day. For an order in the next 48 hours, please
+          call instead so we can tell you straight away whether we can make it.
+        </p>
+      {%- endform -%}
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Contact form",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Contact us" },
+    { "type": "textarea", "id": "body", "label": "Short paragraph",
+      "default": "Cake orders, catering and anything else. We usually reply the same day." },
+    { "type": "text", "id": "checklist_heading", "label": "Checklist heading",
+      "default": "For a cake order, tell us" },
+    { "type": "richtext", "id": "checklist", "label": "Checklist",
+      "default": "<ul><li>The date you need it, and whether you are collecting or we are delivering</li><li>How many people it needs to serve</li><li>Flavours you love, and anything to avoid</li><li>Any allergies in the group, so we can tell you exactly how it is handled</li></ul>" }
+  ],
+  "presets": [{ "name": "Contact form" }]
+}
+{% endschema %}

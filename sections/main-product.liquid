@@ -1,0 +1,127 @@
+{%- comment -%}
+  Product page. Gallery with zoom, variant picker synced to ?variant=, quantity,
+  add to basket, accordion for description and allergens, sticky bar on mobile.
+{%- endcomment -%}
+{%- liquid
+  assign v = product.selected_or_first_available_variant
+  assign saved = 0
+  if v.compare_at_price > v.price
+    assign saved = v.compare_at_price | minus: v.price
+  endif
+-%}
+
+<section class="section product" data-section="product"
+         data-product-handle="{{ product.handle }}">
+  <div class="wrap">
+    {% render 'breadcrumbs', product: product %}
+
+    <div class="product__layout">
+      <div class="product__gallery" data-gallery>
+        <div class="product__stage depth-card" data-depth>
+          {%- if product.featured_image -%}
+            <a class="product__zoom" data-lightbox
+               href="{{ product.featured_image | image_url: width: 2000 }}"
+               aria-label="{{ 'accessibility.zoom_image' | t }}">
+              <img class="depth-card__media" data-gallery-main
+                   src="{{ product.featured_image | image_url: width: 1100 }}"
+                   srcset="{{ product.featured_image | image_url: width: 600 }} 600w,
+                           {{ product.featured_image | image_url: width: 1100 }} 1100w,
+                           {{ product.featured_image | image_url: width: 1600 }} 1600w"
+                   sizes="(width >= 1024px) 48vw, 92vw"
+                   width="1100" height="1100" fetchpriority="high" decoding="async"
+                   alt="{{ product.featured_image.alt | default: product.title | escape }}">
+              <span class="product__zoom-badge" aria-hidden="true">
+                {% render 'icon', name: 'zoom', size: 18 %}
+              </span>
+            </a>
+          {%- else -%}
+            {{ product.title | placeholder_svg_tag: 'depth-card__placeholder' }}
+          {%- endif -%}
+        </div>
+
+        {%- if product.images.size > 1 -%}
+          <ul class="product__thumbs" role="list">
+            {%- for image in product.images -%}
+              <li>
+                <button class="product__thumb{% if forloop.first %} is-active{% endif %}"
+                        type="button"
+                        data-gallery-thumb="{{ image | image_url: width: 1100 }}"
+                        data-gallery-full="{{ image | image_url: width: 2000 }}"
+                        aria-label="{{ 'products.product.image_gallery' | t }} {{ forloop.index }}">
+                  <img src="{{ image | image_url: width: 200 }}" width="100" height="100"
+                       loading="lazy" decoding="async" alt="">
+                </button>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </div>
+
+      <div class="product__info">
+        {%- if product.collections.size > 0 -%}
+          <p class="eyebrow">{{ product.collections.first.title }}</p>
+        {%- endif -%}
+
+        <h1 class="product__title">{{ product.title }}</h1>
+
+        {% render 'dietary-badges', product: product %}
+
+        <div class="product__price-row">
+          <p class="product__price tabular" data-price>
+            {%- if product.price > 0 -%}
+              {{ v.price | money }}
+            {%- else -%}
+              <span class="dim">{{ 'products.product.pickup_only' | t }}</span>
+            {%- endif -%}
+          </p>
+          {%- if saved > 0 -%}
+            <s class="product__was tabular" data-compare>{{ v.compare_at_price | money }}</s>
+            {%- assign saved_money = saved | money -%}
+            <span class="product__saved">{{ 'products.product.save_amount' | t: amount: saved_money }}</span>
+          {%- endif -%}
+        </div>
+
+        {%- if product.tags.size > 0 -%}
+          <ul class="product__tags" role="list">
+            {%- for tag in product.tags -%}
+              <li class="product__tag">{{ tag | replace: '-', ' ' | capitalize }}</li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+
+        {%- if product.description != blank -%}
+          <div class="product__lede rte">{{ product.description | strip_html | truncatewords: 42 }}</div>
+        {%- endif -%}
+
+        {% render 'product-form', product: product %}
+
+        {% render 'accordion', product: product, section: section %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{%- if section.settings.show_sticky -%}
+  {%- assign sv = product.selected_or_first_available_variant -%}
+  <div class="sticky-buy">
+    <span class="sticky-buy__price" data-price>{{ sv.price | money }}</span>
+    <a class="btn btn--gold" href="#add-to-cart">
+      <span>{{ 'products.product.add_to_cart' | t }}</span>
+    </a>
+  </div>
+{%- endif -%}
+
+{% render 'product-json', product: product %}
+{% render 'product-schema', product: product %}
+
+{% schema %}
+{
+  "name": "Product",
+  "tag": "section",
+  "settings": [
+    { "type": "richtext", "id": "allergens", "label": "Allergen information",
+      "info": "Shown on every product. Keep the cross-contamination wording intact." },
+    { "type": "checkbox", "id": "show_sticky", "label": "Sticky basket bar on mobile", "default": true }
+  ]
+}
+{% endschema %}

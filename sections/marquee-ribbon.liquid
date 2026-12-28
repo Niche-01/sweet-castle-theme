@@ -1,0 +1,46 @@
+{%- comment -%}
+  Marquee ribbon. The one marquee on the page. Content is duplicated once so the
+  loop is seamless; the copy is aria-hidden so a screen reader hears the phrases once.
+  Motion: linear translate on the track, paused on hover and off-screen.
+{%- endcomment -%}
+{%- assign phrases = section.settings.phrases | split: ',' -%}
+
+<section class="ribbon" data-section="ribbon" aria-label="{{ section.settings.heading | default: 'What we are known for' }}">
+  <div class="ribbon__track" data-marquee-track
+       style="--speed: {{ section.settings.speed }}s">
+    {%- for pass in (1..2) -%}
+      <ul class="ribbon__list" role="list" {% if pass == 2 %}aria-hidden="true"{% endif %}>
+        {%- for phrase in phrases -%}
+          <li class="ribbon__item">
+            <span class="ribbon__text">{{ phrase | strip }}</span>
+            <span class="ribbon__sep" aria-hidden="true">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"
+                   width="18" height="18" focusable="false">
+                <path d="M12 3.5 13.8 9l5.7.3-4.4 3.6 1.5 5.6L12 15.4 7.4 18.5l1.5-5.6L4.5 9.3 10.2 9 12 3.5Z"/>
+              </svg>
+            </span>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Marquee ribbon",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "textarea", "id": "phrases", "label": "Phrases",
+      "default": "Freshly baked daily, Gluten-free options, Halal options, Vegan options, Made in Edmonton, French pastry",
+      "info": "Separate each with a comma."
+    },
+    {
+      "type": "range", "id": "speed", "label": "Seconds per loop",
+      "min": 20, "max": 90, "step": 5, "unit": "s", "default": 45
+    }
+  ],
+  "presets": [{ "name": "Marquee ribbon" }]
+}
+{% endschema %}

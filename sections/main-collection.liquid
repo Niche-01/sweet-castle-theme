@@ -1,0 +1,68 @@
+{%- comment -%}
+  Collection. Filtering and sorting through Shopify's own facets, so the URL stays
+  shareable and the results are server-rendered. The grid re-reveals after a filter
+  change because collection-filters.js re-runs the motion layer on the new markup.
+{%- endcomment -%}
+<section class="section collection" data-section="collection">
+  <div class="wrap">
+    {% render 'breadcrumbs', collection: collection %}
+
+    <header class="collection__head">
+      <h1>{{ collection.title }}</h1>
+      {%- if collection.description != blank -%}
+        <div class="collection__desc rte">{{ collection.description }}</div>
+      {%- endif -%}
+    </header>
+
+    {%- paginate collection.products by section.settings.per_page -%}
+      <div class="collection__bar" data-facets>
+        <p class="collection__count tabular" aria-live="polite">
+          {{ 'products.facets.product_count' | t:
+             product_count: collection.products.size, count: collection.all_products_count }}
+        </p>
+
+        <form class="collection__sort" data-sort-form>
+          <label class="visually-hidden" for="sort-by">{{ 'products.facets.sort_by' | t }}</label>
+          <select class="field__input collection__select" id="sort-by" name="sort_by">
+            {%- for option in collection.sort_options -%}
+              <option value="{{ option.value }}"
+                {% if option.value == collection.sort_by %}selected{% endif %}>
+                {{ option.name }}
+              </option>
+            {%- endfor -%}
+          </select>
+        </form>
+      </div>
+
+      {%- if collection.products.size > 0 -%}
+        <ul class="collection__grid" role="list" data-collection-grid>
+          {%- for product in collection.products -%}
+            <li data-reveal>{% render 'product-card', product: product %}</li>
+          {%- endfor -%}
+        </ul>
+      {%- else -%}
+        <div class="empty">
+          <h2 class="empty__title">{{ 'collections.general.empty' | t }}</h2>
+          <a class="btn btn--gold" href="{{ routes.collections_url }}">
+            <span>{{ 'collections.general.all_products' | t }}</span>
+          </a>
+        </div>
+      {%- endif -%}
+
+      {%- if paginate.pages > 1 -%}
+        {% render 'pagination', paginate: paginate %}
+      {%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection",
+  "tag": "section",
+  "settings": [
+    { "type": "range", "id": "per_page", "label": "Products per page",
+      "min": 8, "max": 48, "step": 4, "default": 24 }
+  ]
+}
+{% endschema %}

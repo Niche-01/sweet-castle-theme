@@ -1,0 +1,53 @@
+{
+  "sections": {
+    "catering": {
+      "type": "catering",
+      "settings": {
+        "eyebrow": "Catering",
+        "heading": "Catering for every celebration",
+        "intro": "Weddings, offices and every kind of event, from birthdays and showers to corporate gatherings. Tell us what you have in mind and we will build it around you.",
+        "dietary": "Gluten-free options, vegan options and halal options available.",
+        "types_heading": "What we cater",
+        "form_heading": "Plan your event with us",
+        "form_intro": "<p>Nothing is fixed. Tell us the date, how many guests, any dietary needs and your budget, and describe exactly what you would like. Our catering manager will get back to you.</p>"
+      },
+      "blocks": {
+        "wedding": {
+          "type": "type",
+          "settings": {
+            "title": "Wedding catering",
+            "text": "Wedding cakes, dessert tables and pastry spreads for your day, designed around your theme and your guests.",
+            "fallback": "catering-wedding.jpg",
+            "anchor": "wedding",
+            "event_value": "Wedding",
+            "button_label": "Inquire about a wedding"
+          }
+        },
+        "office": {
+          "type": "type",
+          "settings": {
+            "title": "Office catering",
+            "text": "Boxed treats, pastry platters and coffee-break spreads for meetings, team events and client visits.",
+            "fallback": "catering-office.jpg",
+            "anchor": "office",
+            "event_value": "Office",
+            "button_label": "Inquire about office catering"
+          }
+        },
+        "event": {
+          "type": "type",
+          "settings": {
+            "title": "Event catering",
+            "text": "Birthdays, showers, corporate gatherings and any other occasion: high-tea stands, sandwiches, cakes and sweet tables.",
+            "fallback": "catering-event.jpg",
+            "anchor": "event",
+            "event_value": "Other event",
+            "button_label": "Inquire about an event"
+          }
+        }
+      },
+      "block_order": ["wedding", "office", "event"]
+    }
+  },
+  "order": ["catering"]
+}

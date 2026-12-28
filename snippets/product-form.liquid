@@ -1,0 +1,82 @@
+{%- comment -%}
+  Variant picker + add to basket. The picker posts the variant id; product-form.js
+  keeps ?variant= and the price in step. Without JS the select still submits, so
+  the form degrades to a working page.
+{%- endcomment -%}
+{%- liquid
+  assign v = product.selected_or_first_available_variant
+-%}
+<product-form class="product__form-wrap">
+  {%- form 'product', product, id: 'add-to-cart', novalidate: 'novalidate' -%}
+    {%- unless product.has_only_default_variant -%}
+      <div class="variants">
+        {%- for option in product.options_with_values -%}
+          <fieldset class="variants__group">
+            <legend class="variants__legend">{{ option.name }}</legend>
+            <div class="variants__row">
+              {%- for value in option.values -%}
+                {%- assign id = 'opt-' | append: option.position | append: '-' | append: forloop.index -%}
+                <input class="variants__radio visually-hidden" type="radio"
+                       id="{{ id }}" name="option{{ option.position }}"
+                       value="{{ value | escape }}"
+                       {% if option.selected_value == value %}checked{% endif %}
+                       data-variant-option>
+                <label class="variants__chip" for="{{ id }}">{{ value }}</label>
+              {%- endfor -%}
+            </div>
+          </fieldset>
+        {%- endfor -%}
+
+        {%- comment -%} The real id the form posts, kept in step by product-form.js. {%- endcomment -%}
+        <noscript>
+          <label class="field__label" for="variant-fallback">{{ 'products.product.quantity' | t }}</label>
+          <select class="field__input" id="variant-fallback" name="id">
+            {%- for variant in product.variants -%}
+              <option value="{{ variant.id }}" {% if variant == v %}selected{% endif %}
+                      {% unless variant.available %}disabled{% endunless %}>
+                {{ variant.title }} - {{ variant.price | money }}
+              </option>
+            {%- endfor -%}
+          </select>
+        </noscript>
+      </div>
+    {%- endunless -%}
+
+    <input type="hidden" name="id" value="{{ v.id }}" data-variant-id>
+
+    <div class="product__buy">
+      <div class="qty" role="group" aria-label="{{ 'products.product.quantity' | t }}">
+        <button class="qty__btn" type="button" data-qty="-1"
+                aria-label="{{ 'products.product.decrease_quantity' | t }}">
+          {% render 'icon', name: 'minus', size: 16 %}
+        </button>
+        <input class="qty__input tabular" type="number" name="quantity" value="1"
+               min="1" step="1" inputmode="numeric"
+               aria-label="{{ 'products.product.quantity' | t }}">
+        <button class="qty__btn" type="button" data-qty="1"
+                aria-label="{{ 'products.product.increase_quantity' | t }}">
+          {% render 'icon', name: 'plus', size: 16 %}
+        </button>
+      </div>
+
+      <button class="btn btn--gold btn--block product__add" type="submit"
+              data-add-to-cart {% unless v.available %}disabled{% endunless %}>
+        <span data-add-label>
+          {%- if v.available -%}{{ 'products.product.add_to_cart' | t }}
+          {%- else -%}{{ 'products.product.sold_out' | t }}{%- endif -%}
+        </span>
+      </button>
+
+      {%- if settings.card_wishlist -%}
+        <button class="product__save" type="button"
+                data-wishlist-toggle="{{ product.handle }}" aria-pressed="false">
+          {% render 'icon', name: 'heart', size: 18 %}
+          <span>{{ 'products.wishlist.add' | t }}</span>
+        </button>
+      {%- endif -%}
+    </div>
+
+    {%- comment -%} Errors appear here, inline, never as a toast. {%- endcomment -%}
+    <p class="product__error" data-form-error role="alert" hidden></p>
+  {%- endform -%}
+</product-form>

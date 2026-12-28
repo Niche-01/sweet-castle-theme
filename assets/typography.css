@@ -1,0 +1,91 @@
+/* Typography — Phase 0. Shopify's assets/ is flat, so the woff2 files sit
+   beside this file and are referenced by bare filename.
+   Phase 0 notes: Faces chosen in brand/EXTRACTION.md, self-hosted latin subsets.
+   Display: Playfair Display (high-contrast serif, echoes the logo's script wordmark).
+   Body:    Work Sans (humanist sans, warm, high legibility at 16px). */
+
+@font-face {
+  font-family: "Playfair Display";
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("playfair-display-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+                 U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
+                 U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Playfair Display";
+  font-style: italic;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("playfair-display-latin-italic.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+                 U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
+                 U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Work Sans";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("work-sans-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+                 U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
+                 U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Work Sans";
+  font-style: italic;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("work-sans-latin-italic.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+                 U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
+                 U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-body: "Work Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Fluid scale, 360px -> 1600px viewport. Body never below 16px. */
+  --fs-xs:    clamp(0.75rem,  0.72rem + 0.15vw,  0.8125rem);  /* 12 -> 13  eyebrows, meta */
+  --fs-sm:    clamp(0.875rem, 0.85rem  + 0.12vw, 0.9375rem);  /* 14 -> 15  captions, labels */
+  --fs-base:  clamp(1rem,     0.97rem  + 0.15vw, 1.0625rem);  /* 16 -> 17  body */
+  --fs-md:    clamp(1.125rem, 1.07rem  + 0.28vw, 1.3125rem);  /* 18 -> 21  lede */
+  --fs-lg:    clamp(1.375rem, 1.24rem  + 0.68vw, 1.75rem);    /* 22 -> 28  card titles */
+  --fs-xl:    clamp(1.75rem,  1.47rem  + 1.40vw, 2.5rem);     /* 28 -> 40  sub-headings */
+  --fs-2xl:   clamp(2.25rem,  1.74rem  + 2.54vw, 3.5rem);     /* 36 -> 56  section titles */
+  --fs-3xl:   clamp(2.75rem,  1.77rem  + 4.88vw, 5rem);       /* 44 -> 80  page titles */
+  --fs-hero:  clamp(3rem,     1.64rem  + 6.80vw, 6.5rem);     /* 48 -> 104 hero wordmark */
+
+  /* Leading. Display gets 1.1 minimum so italic descenders (y g j p q) never clip. */
+  --lh-display: 1.1;
+  --lh-tight:   1.25;
+  --lh-body:    1.65;
+
+  --tracking-display: -0.02em;
+  --tracking-body:     0em;
+  --tracking-eyebrow:  0.16em;
+
+  /* Spacing rhythm — one scale, 4px base. */
+  --sp-1: 0.25rem;  --sp-2: 0.5rem;   --sp-3: 0.75rem;  --sp-4: 1rem;
+  --sp-5: 1.5rem;   --sp-6: 2rem;     --sp-7: 3rem;     --sp-8: 4rem;
+  --sp-9: 6rem;     --sp-10: 8rem;
+
+  /* Section rhythm, VISUAL_DENSITY 4 */
+  --sp-section: clamp(2.75rem, 1.75rem + 4vw, 4.5rem);
+
+  /* One radius system: soft. Interactive pills are the documented exception. */
+  --r-sm: 8px;  --r-md: 14px;  --r-lg: 22px;  --r-pill: 999px;
+
+  /* Two easings only — "proofing": things rise and settle, never snap hard. */
+  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);   /* decelerate, arrivals */
+  --ease-hover: cubic-bezier(0.4, 0, 0.2, 1);     /* responsive, input */
+
+  --dur-fast: 180ms;  --dur-mid: 420ms;  --dur-slow: 760ms;
+
+  --wrap: 1400px;
+  --gutter: clamp(1rem, 0.5rem + 2.5vw, 3rem);
+}

@@ -1,0 +1,21 @@
+{%- comment -%}Breadcrumbs. Matching BreadcrumbList JSON-LD is emitted in product-schema.{%- endcomment -%}
+<nav class="crumbs" aria-label="{{ 'general.breadcrumbs.label' | t }}">
+  <ol role="list">
+    <li><a href="{{ routes.root_url }}">{{ 'general.breadcrumbs.home' | t }}</a></li>
+    {%- if product != blank -%}
+      {%- if product.collections.size > 0 -%}
+        {%- assign c = product.collections.first -%}
+        <li><a href="{{ c.url }}">{{ c.title }}</a></li>
+      {%- endif -%}
+      <li aria-current="page">{{ product.title }}</li>
+    {%- elsif collection != blank -%}
+      <li><a href="{{ routes.collections_url }}">{{ 'shopify.links.title' | t }}</a></li>
+      <li aria-current="page">{{ collection.title }}</li>
+    {%- elsif article != blank -%}
+      <li><a href="{{ blog.url }}">{{ blog.title }}</a></li>
+      <li aria-current="page">{{ article.title }}</li>
+    {%- elsif page != blank -%}
+      <li aria-current="page">{{ page.title }}</li>
+    {%- endif -%}
+  </ol>
+</nav>

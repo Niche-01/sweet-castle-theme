@@ -1,0 +1,51 @@
+<section class="section auth" data-section="login">
+  <div class="wrap auth__inner">
+    <h1>{{ 'customer.login.title' | t }}</h1>
+
+    {%- form 'customer_login', novalidate: 'novalidate' -%}
+      {% render 'form-errors', form: form %}
+      <div class="field">
+        <label class="field__label" for="login-email">{{ 'customer.login.email' | t }}</label>
+        <input class="field__input" id="login-email" type="email" name="customer[email]"
+               autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label class="field__label" for="login-password">{{ 'customer.login.password' | t }}</label>
+        <input class="field__input" id="login-password" type="password" name="customer[password]"
+               autocomplete="current-password" required>
+      </div>
+      <button class="btn btn--gold btn--block" type="submit">
+        <span>{{ 'customer.login.submit' | t }}</span>
+      </button>
+      <p class="auth__alt">
+        <a href="#recover">{{ 'customer.login.forgot_password' | t }}</a>
+      </p>
+      <p class="auth__alt">
+        {{ 'customer.login.no_account' | t }}
+        <a href="{{ routes.account_register_url }}">{{ 'customer.login.create_account' | t }}</a>
+      </p>
+    {%- endform -%}
+
+    <div class="auth__recover" id="recover">
+      <h2>{{ 'customer.recover_password.title' | t }}</h2>
+      <p class="dim">{{ 'customer.recover_password.subtext' | t }}</p>
+      {%- form 'recover_customer_password', novalidate: 'novalidate' -%}
+        {% render 'form-errors', form: form %}
+        {%- if form.posted_successfully? -%}
+          <p class="note note--good">{{ 'customer.recover_password.success' | t }}</p>
+        {%- endif -%}
+        <div class="field">
+          <label class="field__label" for="recover-email">{{ 'customer.login.email' | t }}</label>
+          <input class="field__input" id="recover-email" type="email" name="email"
+                 autocomplete="email" required>
+        </div>
+        <button class="btn btn--ghost btn--block" type="submit">
+          <span>{{ 'customer.recover_password.submit' | t }}</span>
+        </button>
+      {%- endform -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{ "name": "Login", "tag": "section", "settings": [] }
+{% endschema %}

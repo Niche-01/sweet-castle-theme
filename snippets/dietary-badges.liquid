@@ -1,0 +1,37 @@
+{%- comment -%}
+  Dietary badges: Gluten-free, Vegan, Halal.
+  Shown ONLY when the product carries the matching tag in Shopify Admin, so a badge
+  is never a guess. Not every item is gluten-free, vegan or halal (client guidelines,
+  sections 1 and 2): no tag, no badge.
+
+  Recognised tags (case and spacing do not matter):
+    gluten-free / Gluten Free / glutenfree
+    vegan
+    halal
+
+  Accepts: product, (optional) size: 'sm' for product cards.
+{%- endcomment -%}
+{%- liquid
+  assign is_gf = false
+  assign is_vegan = false
+  assign is_halal = false
+  for tag in product.tags
+    assign t = tag | handleize
+    case t
+      when 'gluten-free', 'glutenfree'
+        assign is_gf = true
+      when 'vegan'
+        assign is_vegan = true
+      when 'halal'
+        assign is_halal = true
+    endcase
+  endfor
+-%}
+{%- if is_gf or is_vegan or is_halal -%}
+  <ul class="diet-badges{% if size == 'sm' %} diet-badges--sm{% endif %}" role="list"
+      aria-label="Dietary information">
+    {%- if is_gf -%}<li class="diet-badge diet-badge--gf">Gluten-free</li>{%- endif -%}
+    {%- if is_vegan -%}<li class="diet-badge diet-badge--vegan">Vegan</li>{%- endif -%}
+    {%- if is_halal -%}<li class="diet-badge diet-badge--halal">Halal</li>{%- endif -%}
+  </ul>
+{%- endif -%}

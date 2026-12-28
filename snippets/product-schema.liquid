@@ -1,0 +1,42 @@
+{%- comment -%}Product and BreadcrumbList structured data.{%- endcomment -%}
+{%- liquid
+  assign v = product.selected_or_first_available_variant
+  assign img = product.featured_image | image_url: width: 1200
+-%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": {{ product.title | json }},
+  "description": {{ product.description | strip_html | truncate: 400 | json }},
+  {% if img != blank %}"image": [{{ img | prepend: 'https:' | json }}],{% endif %}
+  "brand": { "@type": "Brand", "name": {{ shop.name | json }} },
+  "category": {{ product.type | default: product.collections.first.title | json }},
+  "offers": {
+    "@type": "Offer",
+    "url": {{ shop.url | append: product.url | json }},
+    "price": {{ v.price | divided_by: 100.0 | json }},
+    "priceCurrency": {{ cart.currency.iso_code | default: 'CAD' | json }},
+    "availability": "https://schema.org/{% if v.available %}InStock{% else %}OutOfStock{% endif %}",
+    "itemCondition": "https://schema.org/NewCondition",
+    "seller": { "@type": "Bakery", "name": {{ shop.name | json }} }
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home",
+      "item": {{ shop.url | json }} },
+    {%- if product.collections.size > 0 -%}
+    { "@type": "ListItem", "position": 2, "name": {{ product.collections.first.title | json }},
+      "item": {{ shop.url | append: product.collections.first.url | json }} },
+    { "@type": "ListItem", "position": 3, "name": {{ product.title | json }} }
+    {%- else -%}
+    { "@type": "ListItem", "position": 2, "name": {{ product.title | json }} }
+    {%- endif -%}
+  ]
+}
+</script>

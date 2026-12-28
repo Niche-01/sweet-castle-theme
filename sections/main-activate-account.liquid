@@ -1,0 +1,28 @@
+<section class="section auth" data-section="activate">
+  <div class="wrap auth__inner">
+    <h1>{{ 'customer.activate_account.title' | t }}</h1>
+    <p class="dim">{{ 'customer.activate_account.subtext' | t }}</p>
+    {%- form 'activate_customer_password', novalidate: 'novalidate' -%}
+      {% render 'form-errors', form: form %}
+      <div class="field">
+        <label class="field__label" for="act-pw">{{ 'customer.activate_account.password' | t }}</label>
+        <input class="field__input" id="act-pw" type="password"
+               name="customer[password]" autocomplete="new-password" required>
+      </div>
+      <div class="field">
+        <label class="field__label" for="act-pw2">{{ 'customer.activate_account.password_confirm' | t }}</label>
+        <input class="field__input" id="act-pw2" type="password"
+               name="customer[password_confirmation]" autocomplete="new-password" required>
+      </div>
+      <button class="btn btn--gold btn--block" type="submit">
+        <span>{{ 'customer.activate_account.submit' | t }}</span>
+      </button>
+      <button class="btn btn--ghost btn--block" type="submit" name="decline">
+        <span>{{ 'customer.activate_account.cancel' | t }}</span>
+      </button>
+    {%- endform -%}
+  </div>
+</section>
+{% schema %}
+{ "name": "Activate account", "tag": "section", "settings": [] }
+{% endschema %}

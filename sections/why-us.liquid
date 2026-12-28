@@ -1,0 +1,119 @@
+{%- comment -%}
+  Why choose us / gluten free. The allergen and cross-contamination statement is a
+  legal text: it is rendered at body size in full contrast, never as small print.
+  Motion: counters animate once on entry; the icons draw themselves.
+{%- endcomment -%}
+<section class="section why" data-section="why">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 data-reveal-words>{{ section.settings.heading }}</h2>
+      {%- if section.settings.body != blank -%}
+        <p class="lede" data-reveal>{{ section.settings.body }}</p>
+      {%- endif -%}
+    </div>
+
+
+    {%- if section.blocks.size > 0 -%}
+      <ul class="why__stats" role="list">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'stat' -%}
+            {%- comment -%}
+              When a collection is picked, the number is that collection's live product
+              count, so it never goes stale when items are added or removed.
+            {%- endcomment -%}
+            {%- liquid
+              assign stat_value = block.settings.value
+              if block.settings.count_collection != blank
+                assign stat_value = block.settings.count_collection.products_count
+              endif
+            -%}
+            <li class="why__stat" data-reveal {{ block.shopify_attributes }}>
+              <span class="why__num tabular" data-count-to="{{ stat_value }}"
+                    data-count-suffix="{{ block.settings.suffix }}">
+                0{{ block.settings.suffix }}
+              </span>
+              <span class="why__label">{{ block.settings.label }}</span>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+
+    <div class="why__grid">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'point' -%}
+          <article class="why__point" data-reveal {{ block.shopify_attributes }}>
+            <span class="why__icon" aria-hidden="true">
+              {% render 'icon', name: block.settings.icon, size: 26 %}
+            </span>
+            <h3 class="why__point-title">{{ block.settings.title }}</h3>
+            <p class="why__point-body">{{ block.settings.body }}</p>
+          </article>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    {%- if section.settings.allergen_notice != blank -%}
+      <aside class="why__notice" data-reveal>
+        <h3 class="why__notice-title">{{ section.settings.allergen_title }}</h3>
+        <div class="rte">{{ section.settings.allergen_notice }}</div>
+      </aside>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Why choose us",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Gluten free, without the compromise" },
+    { "type": "textarea", "id": "body", "label": "Short paragraph",
+      "default": "A year of work built a wide variety of gluten-free pastries, with vegan, egg-free and dairy-free options alongside.",
+      "info": "Sweet Castle is not 100% gluten-free. Never say every item is gluten-free." },
+    { "type": "header", "content": "Allergen statement" },
+    { "type": "text", "id": "allergen_title", "label": "Heading",
+      "default": "About cross-contamination" },
+    {
+      "type": "richtext", "id": "allergen_notice", "label": "Statement",
+      "default": "<p>We still use some wheat flour in our kitchen, so we take cross-contamination seriously. Most of our items are celiac-safe; ask our team which ones before you order. If you have a severe allergy, please speak to us so we can tell you exactly how your order is handled.</p>",
+      "info": "This is a legal statement. Keep the meaning intact and do not shorten it to fit."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "stat", "name": "Number",
+      "settings": [
+        { "type": "text", "id": "value", "label": "Number", "default": "9",
+          "info": "Ignored when a collection is picked below." },
+        { "type": "collection", "id": "count_collection", "label": "Live count from collection",
+          "info": "Optional. Shows the number of products in this collection, kept up to date automatically." },
+        { "type": "text", "id": "suffix", "label": "Suffix" },
+        { "type": "text", "id": "label", "label": "Label", "default": "months spent building the bakery" }
+      ]
+    },
+    {
+      "type": "point", "name": "Point",
+      "settings": [
+        {
+          "type": "select", "id": "icon", "label": "Icon", "default": "check",
+          "options": [
+            { "value": "check", "label": "Tick" },
+            { "value": "star", "label": "Star" },
+            { "value": "clock", "label": "Clock" },
+            { "value": "heart", "label": "Heart" },
+            { "value": "map-pin", "label": "Pin" }
+          ]
+        },
+        { "type": "text", "id": "title", "label": "Title", "default": "Baked each morning" },
+        { "type": "textarea", "id": "body", "label": "Body",
+          "default": "Everything in the case was made in our own kitchen that day." }
+      ]
+    }
+  ],
+  "presets": [{
+    "name": "Why choose us",
+    "blocks": [{ "type": "stat" }, { "type": "point" }, { "type": "point" }]
+  }]
+}
+{% endschema %}

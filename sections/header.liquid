@@ -1,0 +1,144 @@
+{%- comment -%}
+  Header. One line at desktop, as tall as the logo needs. Mobile opens a full-screen overlay menu.
+  Motion: the gold underline on each nav item draws from the cursor's side on hover,
+  which is the one place the metallic ramp appears in the chrome.
+{%- endcomment -%}
+{%- liquid
+  assign menu = linklists[section.settings.menu]
+  assign cart_count = cart.item_count | default: 0
+-%}
+
+<header class="hdr{% if section.settings.sticky %} hdr--sticky{% endif %}" data-header
+        style="--logo-h:{{ settings.logo_height | default: 100 }}px">
+  <div class="wrap hdr__inner">
+
+    <a class="hdr__logo" href="{{ routes.root_url }}" aria-label="{{ shop.name }}, home">
+      {%- if settings.logo != blank -%}
+        <img class="hdr__mark" src="{{ settings.logo | image_url: width: 600 }}"
+             srcset="{{ settings.logo | image_url: width: 300 }} 300w,
+                     {{ settings.logo | image_url: width: 600 }} 600w"
+             sizes="{{ settings.logo_height | times: 1.17 | round }}px"
+             alt="{{ shop.name }}" width="511" height="436">
+      {%- else -%}
+        <img class="hdr__mark" src="{{ 'logo-sweet-castle.png' | asset_url }}"
+             alt="{{ shop.name }}" width="511" height="436">
+      {%- endif -%}
+    </a>
+
+    <nav class="hdr__nav" aria-label="{{ 'sections.header.menu' | t }}">
+      <ul class="hdr__list" role="list">
+        {%- for link in menu.links -%}
+          <li class="hdr__item{% if link.links != blank %} hdr__item--has-menu{% endif %}">
+            <a class="hdr__link{% if link.active %} is-current{% endif %}"
+               href="{{ link.url }}"
+               {% if link.active %}aria-current="page"{% endif %}
+               {% if link.links != blank %}aria-expanded="false" aria-haspopup="true"{% endif %}>
+              {{ link.title }}
+            </a>
+            {%- if link.links != blank -%}
+              <div class="hdr__mega">
+                <ul class="hdr__mega-list wrap" role="list">
+                  {%- for child in link.links -%}
+                    <li><a href="{{ child.url }}">{{ child.title }}</a></li>
+                  {%- endfor -%}
+                </ul>
+              </div>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+
+    <div class="hdr__actions">
+      <button class="hdr__btn" type="button" data-search-open
+              aria-label="{{ 'accessibility.search' | t }}">
+        {% render 'icon', name: 'search' %}
+      </button>
+
+      <a class="hdr__btn" href="{{ routes.account_url }}"
+         aria-label="{{ 'customer.login.title' | t }}">
+        {% render 'icon', name: 'user' %}
+      </a>
+
+      <a class="hdr__btn hdr__btn--wishlist" href="/pages/wishlist"
+         aria-label="{{ 'products.wishlist.title' | t }}">
+        {% render 'icon', name: 'heart' %}
+        <span class="hdr__count" data-wishlist-count hidden>0</span>
+      </a>
+
+      <button class="hdr__btn hdr__btn--cart" type="button" data-cart-open
+              aria-label="{{ 'accessibility.cart' | t }}">
+        {% render 'icon', name: 'bag' %}
+        <span class="hdr__count" data-cart-count {% if cart_count == 0 %}hidden{% endif %}>
+          {{- cart_count -}}
+        </span>
+      </button>
+
+      <button class="hdr__btn hdr__btn--menu" type="button" data-menu-open
+              aria-expanded="false" aria-controls="mobile-menu"
+              aria-label="{{ 'accessibility.menu' | t }}">
+        <span class="hdr__burger" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
+  <div class="mobile-menu__head wrap">
+    <img class="hdr__mark" src="{{ 'logo-sweet-castle.png' | asset_url }}"
+         alt="{{ shop.name }}" width="511" height="436">
+    <button class="hdr__btn" type="button" data-menu-close
+            aria-label="{{ 'general.close' | t }}">
+      {% render 'icon', name: 'close' %}
+    </button>
+  </div>
+  <nav class="mobile-menu__nav wrap" aria-label="{{ 'sections.header.menu' | t }}">
+    <ul role="list">
+      {%- for link in menu.links -%}
+        <li style="--i: {{ forloop.index0 }}">
+          {%- if link.links != blank -%}
+            {%- comment -%}
+              A <details> rather than a scripted accordion: closed by default,
+              opens on tap or Enter, announces its own state, and works before
+              any JavaScript has run. Thirteen collections left expanded pushed
+              the rest of the menu off the bottom of the screen.
+            {%- endcomment -%}
+            <details class="mobile-menu__group"{% if link.child_active %} open{% endif %}>
+              <summary class="mobile-menu__summary">
+                <span>{{ link.title }}</span>
+                <span class="mobile-menu__chevron" aria-hidden="true">
+                  {% render 'icon', name: 'chevron-down', size: 20 %}
+                </span>
+              </summary>
+              <ul role="list" class="mobile-menu__sub">
+                <li>
+                  <a href="{{ link.url }}"
+                     {% if link.active %}aria-current="page"{% endif %}>All {{ link.title | downcase }}</a>
+                </li>
+                {%- for child in link.links -%}
+                  <li>
+                    <a href="{{ child.url }}"
+                       {% if child.active %}aria-current="page"{% endif %}>{{ child.title }}</a>
+                  </li>
+                {%- endfor -%}
+              </ul>
+            </details>
+          {%- else -%}
+            <a href="{{ link.url }}"
+               {% if link.active %}aria-current="page"{% endif %}>{{ link.title }}</a>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </nav>
+</div>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
+    { "type": "checkbox", "id": "sticky", "label": "Stay at the top on scroll", "default": true }
+  ]
+}
+{% endschema %}

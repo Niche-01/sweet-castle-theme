@@ -1,0 +1,73 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "current": {
+    "logo_height": 100,
+    "c_ink": "#351b12",
+    "c_ink_raised": "#47281d",
+    "c_gold": "#d6a654",
+    "c_gold_pale": "#edd6ae",
+    "c_gold_deep": "#b6812d",
+    "c_cream": "#f2ede4",
+    "motion_level": "full",
+    "smooth_scroll": true,
+    "cart_type": "drawer",
+    "cart_notes": true,
+    "free_shipping_bar": true,
+    "free_shipping_threshold": 60,
+    "phone": "+1 (780) 244-3445",
+    "email": "Sweetcastlebakery2020@gmail.com",
+    "address": "3019 66 St NW, Edmonton, AB T6K 4B2, Canada",
+    "hours": "Mon to Fri 09:00 - 17:30\nSat 10:30 - 18:30\nSun 11:00 - 18:30",
+    "map_url": "https://www.google.com/maps/search/?api=1&query=Sweet+Castle+Bakery%2C+3019+66+St+NW%2C+Edmonton%2C+AB+T6K+4B2",
+    "instagram": "https://www.instagram.com/sweet_castle_bakery",
+    "facebook": "https://www.facebook.com/p/sweet_castle_bakery-100023993202024/",
+    "tiktok": "https://www.tiktok.com/discover/sweet-castle-bakery",
+    "youtube": "https://www.youtube.com/@SweetCastleBakery",
+    "card_depth": true,
+    "card_quick_add": true,
+    "card_wishlist": true,
+    "card_vendor": false,
+    "card_image_ratio": "square",
+    "content_for_index": [],
+    "blocks": {
+      "15683396631634586217": {
+        "type": "shopify://apps/inbox/blocks/chat/841fc607-4181-4ad1-842d-e24d7f8bad6b",
+        "disabled": false,
+        "settings": {
+          "greeting_message": "Welcome to Sweet Castle! Ask us about our menu, hours, gluten-free, vegan and halal options, or catering. For allergy questions, our team will help you directly.",
+          "show_featured_products": false,
+          "featured_products": [],
+          "background_color": "#FFFFFF",
+          "font_color": "#351B12",
+          "agent_invert_activator_colors": true,
+          "button_color": "#351B12",
+          "launcher_style": "button",
+          "button_icon": "chat_bubble",
+          "button_text": "chat_with_us",
+          "button_horizontal_position": "bottom_right",
+          "button_vertical_position": "lowest",
+          "agent_inherit_fonts": true,
+          "agent_font": "system_ui_n4",
+          "agent_font_size": 14,
+          "agent_activator_font_size": 16,
+          "agent_border_radius": 16
+        }
+      }
+    }
+  },
+  "presets": {
+    "Sweet Castle": {
+      "motion_level": "full",
+      "cart_type": "drawer",
+      "card_depth": true
+    }
+  }
+}

@@ -1,0 +1,713 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "hero-castle",
+      "settings": {
+        "poster": "shopify://shop_images/sweet-castle-pastry-case.jpg",
+        "eyebrow": "Gluten-free options · Halal options · Baked in Edmonton",
+        "heading": "A castle made of sugar",
+        "subtext": "French pastry, baked fresh each morning on 66 Street.",
+        "dietary_notice": "<p>A wide variety of gluten-free pastries, and most of our items are celiac-safe. Sweet Castle is trusted by Edmonton's celiac community. We still use some wheat flour in our kitchen, so we take cross-contamination seriously. Ask our team which items are celiac-safe.</p>",
+        "cta_label": "Order now",
+        "cta_link": "/collections",
+        "cta2_label": "Our story",
+        "cta2_link": "/pages/about-us",
+        "align": "split",
+        "show_rating": true,
+        "rating": "4.9",
+        "rating_count_label": "1,000",
+        "inset_image": "shopify://shop_images/castlebakery-Latte.jpg",
+        "inset_caption": "Out of the oven at 7am"
+      },
+      "blocks": {
+        "pick_0": {
+          "type": "pick",
+          "settings": {
+            "product": "opera-cake"
+          }
+        },
+        "pick_1": {
+          "type": "pick",
+          "settings": {
+            "product": "almond-croissants"
+          }
+        },
+        "pick_2": {
+          "type": "pick",
+          "settings": {
+            "product": "pistachio-chocolate-cake"
+          }
+        }
+      },
+      "block_order": [
+        "pick_0",
+        "pick_1",
+        "pick_2"
+      ]
+    },
+    "ribbon": {
+      "type": "marquee-ribbon",
+      "settings": {
+        "phrases": "Freshly baked daily, Gluten-free options, Halal options, Vegan options, Made in Edmonton, French pastry",
+        "speed": 45
+      }
+    },
+    "categories": {
+      "type": "category-grid",
+      "settings": {
+        "heading": "Choose your best category",
+        "body": "Fourteen counters, from the croissant case to the macaron tower."
+      },
+      "blocks": {
+        "cat_croissants": {
+          "type": "category",
+          "settings": {
+            "collection": "croissants",
+            "size": "md"
+          }
+        },
+        "cat_hot_drinks": {
+          "type": "category",
+          "settings": {
+            "collection": "hot-drinks",
+            "size": "lg"
+          }
+        },
+        "cat_cold_drinks": {
+          "type": "category",
+          "settings": {
+            "collection": "cold-drinks",
+            "size": "lg"
+          }
+        },
+        "cat_smoothies": {
+          "type": "category",
+          "settings": {
+            "collection": "smoothies",
+            "size": "sm"
+          }
+        },
+        "cat_layer_cakes": {
+          "type": "category",
+          "settings": {
+            "collection": "layer-cakes",
+            "size": "sm"
+          }
+        },
+        "cat_cookies": {
+          "type": "category",
+          "settings": {
+            "collection": "cookies",
+            "size": "sm"
+          }
+        },
+        "cat_scones": {
+          "type": "category",
+          "settings": {
+            "collection": "scones",
+            "size": "sm"
+          }
+        },
+        "cat_sandwiches": {
+          "type": "category",
+          "settings": {
+            "collection": "sandwiches",
+            "size": "md"
+          }
+        },
+        "cat_soup": {
+          "type": "category",
+          "settings": {
+            "collection": "soup",
+            "size": "sm"
+          }
+        },
+        "cat_gluten_free": {
+          "type": "category",
+          "settings": {
+            "collection": "gluten-free",
+            "size": "md"
+          }
+        },
+        "cat_macarons": {
+          "type": "category",
+          "settings": {
+            "collection": "macarons",
+            "size": "sm"
+          }
+        },
+        "cat_special_offer": {
+          "type": "category",
+          "settings": {
+            "collection": "special-offer",
+            "size": "sm"
+          }
+        },
+        "cat_fresh_juice": {
+          "type": "category",
+          "settings": {
+            "collection": "fresh-juice",
+            "size": "sm"
+          }
+        },
+        "cat_paris_pastry_mastery_with_chef_mahsa": {
+          "type": "category",
+          "settings": {
+            "collection": "paris-pastry-mastery-with-chef-mahsa",
+            "size": "sm"
+          }
+        }
+      },
+      "block_order": [
+        "cat_croissants",
+        "cat_hot_drinks",
+        "cat_cold_drinks",
+        "cat_smoothies",
+        "cat_layer_cakes",
+        "cat_cookies",
+        "cat_scones",
+        "cat_sandwiches",
+        "cat_soup",
+        "cat_gluten_free",
+        "cat_macarons",
+        "cat_special_offer",
+        "cat_fresh_juice",
+        "cat_paris_pastry_mastery_with_chef_mahsa"
+      ]
+    },
+    "catering_band": {
+      "type": "catering-band",
+      "settings": {
+        "eyebrow": "Catering",
+        "heading": "Let us cater your next celebration",
+        "body": "Weddings, office events, birthdays and showers. Tell us what you want, with gluten-free, vegan and halal options available, and we will build it around you.",
+        "button_label": "Plan your event"
+      }
+    },
+    "signature": {
+      "type": "signature-carousel",
+      "settings": {
+        "heading": "What people come back for",
+        "body": "The almond croissant and the mocha latte, named again and again in our reviews."
+      },
+      "blocks": {
+        "sig_1": {
+          "type": "item",
+          "settings": {
+            "product": "almond-croissants"
+          }
+        },
+        "sig_2": {
+          "type": "item",
+          "settings": {
+            "product": "pistachio-chocolate-cake"
+          }
+        },
+        "sig_3": {
+          "type": "item",
+          "settings": {
+            "product": "orange-macarons"
+          }
+        },
+        "sig_4": {
+          "type": "item",
+          "settings": {
+            "product": "almond-coconut-white-chocolate-cookie"
+          }
+        },
+        "sig_5": {
+          "type": "item",
+          "settings": {
+            "product": "cold-nutella-latte"
+          }
+        },
+        "sig_6": {
+          "type": "item",
+          "settings": {
+            "product": "chicken-walnut-cranberry-sandwich"
+          }
+        },
+        "sig_7": {
+          "type": "item",
+          "settings": {
+            "product": "grill-chicken-sandwich"
+          }
+        },
+        "sig_8": {
+          "type": "item",
+          "settings": {
+            "product": "verdant-detox-delight"
+          }
+        },
+        "sig_9": {
+          "type": "item",
+          "settings": {
+            "product": "sunset-tropical-splash"
+          }
+        }
+      },
+      "block_order": [
+        "sig_1",
+        "sig_2",
+        "sig_3",
+        "sig_4",
+        "sig_5",
+        "sig_6",
+        "sig_7",
+        "sig_8",
+        "sig_9"
+      ]
+    },
+    "story": {
+      "type": "our-story",
+      "settings": {
+        "heading": "Why we are called Sweet Castle",
+        "cta_label": "Read our story",
+        "cta_link": "/pages/about-us",
+        "image_1": "shopify://shop_images/castlebakery-Coffee-Shop-2.jpg",
+        "image_2": "shopify://shop_images/castlebakery-Latte.jpg",
+        "image_3": "shopify://shop_images/castlebakery-Coffee-4.jpg",
+        "standfirst": "A film, a candy castle and nine months of building a bakery out of an empty office."
+      },
+      "blocks": {
+        "story-ch-1": {
+          "type": "chapter",
+          "settings": {
+            "icon": "sparkle",
+            "label": "Where it begins",
+            "heading": "A castle made of candy",
+            "text": "<p>As children we watched a film about a young child who gets lost in a forest and stumbles on a magical castle made of candy. We dreamed of living in that sweet castle.</p>"
+          }
+        },
+        "story-ch-2": {
+          "type": "chapter",
+          "settings": {
+            "icon": "castle",
+            "label": "The name",
+            "heading": "Guests treated like royalty",
+            "text": "<p>When we opened in Edmonton we wanted customers to feel like royalty, just as in the candy castle of our imagination. Hence the name.</p>"
+          }
+        },
+        "story-ch-3": {
+          "type": "chapter",
+          "settings": {
+            "icon": "whisk",
+            "label": "The build",
+            "heading": "From a home kitchen to the Tawa Centre",
+            "text": "<p>We started at home, baking cakes for weddings and family parties. Nine months of building turned a former office in the Tawa Centre into the bakery.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "story-ch-1",
+        "story-ch-2",
+        "story-ch-3"
+      ]
+    },
+    "why": {
+      "type": "why-us",
+      "settings": {
+        "heading": "Gluten free, without the compromise",
+        "body": "A year of work built a wide variety of gluten-free pastries, with vegan, egg-free and dairy-free options alongside.",
+        "allergen_title": "About cross-contamination",
+        "allergen_notice": "<p>We still use some wheat flour in our kitchen, so we take cross-contamination seriously. Most of our items are celiac-safe; ask our team which ones before you order. If you have a severe allergy, please speak to us so we can tell you exactly how your order is handled.</p>"
+      },
+      "blocks": {
+        "stat_0": {
+          "type": "stat",
+          "settings": {
+            "count_collection": "gluten-free",
+            "label": "gluten-free items in our case"
+          }
+        },
+        "stat_1": {
+          "type": "stat",
+          "settings": {
+            "value": "9",
+            "suffix": "",
+            "label": "months spent building the bakery"
+          }
+        },
+        "stat_2": {
+          "type": "stat",
+          "settings": {
+            "value": "14",
+            "suffix": "",
+            "label": "counters to choose from"
+          }
+        },
+        "pt_0": {
+          "type": "point",
+          "settings": {
+            "icon": "check",
+            "title": "Indistinguishable from the original",
+            "body": "A year of work on technique, so a gluten-free pastry tastes like the pastry, not the substitute."
+          }
+        },
+        "pt_1": {
+          "type": "point",
+          "settings": {
+            "icon": "heart",
+            "title": "Vegan, egg-free, dairy-free",
+            "body": "Options across the case, not a single token item at the end of the counter."
+          }
+        },
+        "pt_2": {
+          "type": "point",
+          "settings": {
+            "icon": "clock",
+            "title": "Baked the same morning",
+            "body": "Everything in the case was made in our own kitchen that day."
+          }
+        }
+      },
+      "block_order": [
+        "stat_0",
+        "stat_1",
+        "stat_2",
+        "pt_0",
+        "pt_1",
+        "pt_2"
+      ]
+    },
+    "video_stories": {
+      "type": "video-stories",
+      "settings": {
+        "eyebrow": "From our kitchen",
+        "heading": "Sweet Castle stories",
+        "body": "Meet the people behind the counter, and see what makes a visit feel like royalty."
+      },
+      "blocks": {
+        "vs_experience": {
+          "type": "story",
+          "settings": {
+            "video": "shopify://files/videos/sweet-castle-experience.mp4",
+            "poster": "shopify://shop_images/sweet-castle-experience-poster.jpg",
+            "title": "The Sweet Castle experience",
+            "subtitle": "Why our guests come back"
+          }
+        },
+        "vs_culture": {
+          "type": "story",
+          "settings": {
+            "video": "shopify://files/videos/our-culture.mp4",
+            "poster": "shopify://shop_images/our-culture-poster.jpg",
+            "title": "Our culture",
+            "subtitle": "What it is like to work at Sweet Castle"
+          }
+        },
+        "vs_kitchen": {
+          "type": "story",
+          "settings": {
+            "video": "shopify://files/videos/team-behind-the-kitchen.mp4",
+            "poster": "shopify://shop_images/team-behind-the-kitchen-poster.jpg",
+            "title": "The team behind the kitchen",
+            "subtitle": "Meet our bakers"
+          }
+        },
+        "vs_clean": {
+          "type": "story",
+          "settings": {
+            "video": "shopify://files/videos/bakery-cleanliness.mp4",
+            "poster": "shopify://shop_images/bakery-cleanliness-poster.jpg",
+            "title": "Clean, careful, consistent",
+            "subtitle": "How we look after our kitchen"
+          }
+        }
+      },
+      "block_order": [
+        "vs_experience",
+        "vs_culture",
+        "vs_kitchen",
+        "vs_clean"
+      ]
+    },
+    "chefs": {
+      "type": "chefs",
+      "settings": {
+        "heading": "The people behind the counter"
+      },
+      "blocks": {
+        "chef_0": {
+          "type": "chef",
+          "settings": {
+            "portrait": "shopify://shop_images/Mahsa-Tabibiyan.jpg",
+            "name": "Mahsa Tabibiyan",
+            "role": "Owner and head chef",
+            "bio": "Trained under French pastry masters, and the reason so much of our case is gluten free."
+          }
+        },
+        "chef_1": {
+          "type": "chef",
+          "settings": {
+            "portrait": "shopify://shop_images/Yuliia-Oparadzhy.jpg",
+            "name": "Yuliia Oparadzhy",
+            "role": "Baker",
+            "bio": "In before dawn, so the croissants are out of the oven when the doors open."
+          }
+        },
+        "chef_2": {
+          "type": "chef",
+          "settings": {
+            "portrait": "shopify://shop_images/Sonia-Chambal.jpg",
+            "name": "Sonia Chambal",
+            "role": "Barista and supervisor",
+            "bio": "Pulls the shots and remembers how you take your coffee."
+          }
+        }
+      },
+      "block_order": [
+        "chef_0",
+        "chef_1",
+        "chef_2"
+      ]
+    },
+    "gallery": {
+      "type": "gallery-strip",
+      "settings": {
+        "heading": "Inside the bakery",
+        "cta_label": "See the gallery",
+        "cta_link": "/pages/gallery"
+      },
+      "blocks": {
+        "gal_0": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/castlebakery-Coffee-10.jpg"
+          }
+        },
+        "gal_1": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/castlebakery-Coffee-2.jpg"
+          }
+        },
+        "gal_2": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/castlebakery-Coffee-3.jpg"
+          }
+        },
+        "gal_3": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/castlebakery-Coffee-4.jpg"
+          }
+        },
+        "gal_4": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/castlebakery-Coffee-5.jpg"
+          }
+        },
+        "gal_5": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/castlebakery-Coffee-Shop-1.jpg"
+          }
+        },
+        "gal_6": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/castlebakery-Coffee-Shop-2.jpg"
+          }
+        },
+        "gal_7": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/castlebakery-Gallery10.jpg"
+          }
+        },
+        "gal_8": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/castlebakery-Gallery11.jpg"
+          }
+        },
+        "gal_9": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/castlebakery-Gallery12.jpg"
+          }
+        },
+        "gal_10": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/castlebakery-Gallery13.jpg"
+          }
+        },
+        "gal_11": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/castlebakery-Gallery14.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "gal_0",
+        "gal_1",
+        "gal_2",
+        "gal_3",
+        "gal_4",
+        "gal_5",
+        "gal_6",
+        "gal_7",
+        "gal_8",
+        "gal_9",
+        "gal_10",
+        "gal_11"
+      ]
+    },
+    "reviews": {
+      "type": "reviews",
+      "settings": {
+        "heading": "What people say",
+        "body": "Reviews left by customers on Google.",
+        "autoplay": true
+      },
+      "blocks": {
+        "rev_0": {
+          "type": "review",
+          "settings": {
+            "avatar": "shopify://shop_images/Anna-Dizon-2.png",
+            "name": "Anna Dizon",
+            "source": "Google review",
+            "rating": 5,
+            "quote": "Actually were not from south but have to pick up something there. The area was new to me. I have to trust the google review and went to try this new cake shop."
+          }
+        },
+        "rev_1": {
+          "type": "review",
+          "settings": {
+            "avatar": "shopify://shop_images/Anchal-puri-2.png",
+            "name": "Anchal Puri",
+            "source": "Google review",
+            "rating": 5,
+            "quote": "The shop was also really cute.From the moment we set foot in, we knew this was our bakery."
+          }
+        },
+        "rev_4": {
+          "type": "review",
+          "settings": {
+            "avatar": "shopify://shop_images/Suzie-Qualle.png",
+            "name": "Suzie Qualle",
+            "source": "Google review",
+            "rating": 5,
+            "quote": "I had the chicken cranberry sandwich and hazelnut croissant. Absolutely delicious! Will definitely go back and the owner is really nice!"
+          }
+        },
+        "rev_6": {
+          "type": "review",
+          "settings": {
+            "avatar": "shopify://shop_images/Amelia-Neil.png",
+            "name": "Amelia Neil",
+            "source": "Google review",
+            "rating": 5,
+            "quote": "This was absolutely delightful. We took our kids for a sweet treat. Quality mini cakes with real ingredients. The staff gave amazing recommendations. Will definitely be stopping by next time we are in Millwoods area"
+          }
+        },
+        "rev_7": {
+          "type": "review",
+          "settings": {
+            "avatar": "shopify://shop_images/Geoff-Berg.png",
+            "name": "Geoff Berg",
+            "source": "Google review",
+            "rating": 5,
+            "quote": "Stopped in for a quick snack and drink. The pastries were excellent. I had a lemon tart and a almond croissant. Both were great. Can't wait until the grand opening."
+          }
+        },
+        "rev_8": {
+          "type": "review",
+          "settings": {
+            "avatar": "shopify://shop_images/Anne-Khan.png",
+            "name": "Anne Khan",
+            "source": "Google review",
+            "rating": 5,
+            "quote": "So happy we finally have a great cafe in the neighborhood! We tried an iced mocha and 2 of their yummy desserts and will definitely be coming back."
+          }
+        },
+        "rev_9": {
+          "type": "review",
+          "settings": {
+            "avatar": "shopify://shop_images/Lauren-A.png",
+            "name": "Lauren A",
+            "source": "Google review",
+            "rating": 5,
+            "quote": "Very special and friendly little bakery and cafe! Their crossaints are out of this world and because I work in the building it is torture smelling them every morning and have them beckon me over!"
+          }
+        },
+        "rev_10": {
+          "type": "review",
+          "settings": {
+            "avatar": "shopify://shop_images/Mohamad-Mahfouz.png",
+            "name": "Mohamad Mahfouz",
+            "source": "Google review",
+            "rating": 5,
+            "quote": "Excellent food and delicious coffee drinks. Very quick service, very courteous and homestyle feel. Mocha lattes are a must to try as you can taste the high quality ingredients!"
+          }
+        },
+        "rev_11": {
+          "type": "review",
+          "settings": {
+            "avatar": "shopify://shop_images/Bill-Wilson.png",
+            "name": "Bill Wilson",
+            "source": "Google review",
+            "rating": 5,
+            "quote": "I had the chocolate peanut butter dessert and my wife had the blueberry poppyseed tart. Both were delicious. Staff was very friendly and chatted with us for a while. Definitely going back."
+          }
+        }
+      },
+      "block_order": [
+        "rev_0",
+        "rev_1",
+        "rev_4",
+        "rev_6",
+        "rev_7",
+        "rev_8",
+        "rev_9",
+        "rev_10",
+        "rev_11"
+      ]
+    },
+    "blog": {
+      "type": "blog-teasers",
+      "settings": {
+        "heading": "Latest writing",
+        "blog": "news",
+        "count": 3
+      }
+    },
+    "visit": {
+      "type": "visit-us",
+      "settings": {
+        "heading": "Come and see us",
+        "map_image": "shopify://shop_images/castlebakery-Coffee-Shop-2.jpg",
+        "caption": "The counter, most mornings"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "ribbon",
+    "categories",
+    "catering_band",
+    "signature",
+    "story",
+    "why",
+    "video_stories",
+    "chefs",
+    "gallery",
+    "reviews",
+    "blog",
+    "visit"
+  ]
+}

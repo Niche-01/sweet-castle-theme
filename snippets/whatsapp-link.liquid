@@ -1,0 +1,24 @@
+{%- comment -%}
+  WhatsApp chat link to the catering manager (theme settings → Catering).
+  Renders nothing until a number is set, so there is never a dead button.
+
+  Accepts: (optional) style: 'button' (default), 'float' (fixed corner button)
+           (optional) label (default 'Chat on WhatsApp')
+{%- endcomment -%}
+{%- liquid
+  assign wa = settings.catering_whatsapp | remove: '+' | remove: ' ' | remove: '-' | remove: '(' | remove: ')' | remove: '.'
+  assign wa_label = label | default: 'Chat on WhatsApp'
+-%}
+{%- if wa != blank -%}
+  {%- capture wa_href -%}https://wa.me/{{ wa }}?text={{ settings.catering_whatsapp_message | url_encode }}{%- endcapture -%}
+  {%- if style == 'float' -%}
+    <a class="wa-float" href="{{ wa_href }}" target="_blank" rel="noopener" aria-label="{{ wa_label }}">
+      {% render 'icon', name: 'whatsapp', size: 28 %}
+    </a>
+  {%- else -%}
+    <a class="btn wa-btn" href="{{ wa_href }}" target="_blank" rel="noopener">
+      {% render 'icon', name: 'whatsapp', size: 20 %}
+      <span>{{ wa_label }}</span>
+    </a>
+  {%- endif -%}
+{%- endif -%}

@@ -1,0 +1,130 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Sweet Castle",
+    "theme_version": "1.0.0",
+    "theme_author": "Photonmotion",
+    "theme_documentation_url": "https://castlebakery.ca",
+    "theme_support_url": "https://castlebakery.ca/contact-us/"
+  },
+  {
+    "name": "Brand",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Colours are extracted from the logo and generated into tokens.css. Changing them here overrides the generated palette, so check contrast before you do."
+      },
+      { "type": "image_picker", "id": "logo", "label": "Logo" },
+      {
+        "type": "range", "id": "logo_height", "label": "Logo height",
+        "min": 40, "max": 124, "step": 2, "unit": "px", "default": 100,
+        "info": "The header bar stays 68px tall whatever this is set to."
+      },
+      { "type": "image_picker", "id": "favicon", "label": "Favicon" },
+      {
+        "type": "color", "id": "c_ink", "label": "Page ground",
+        "default": "#351b12", "info": "Deep chocolate. The theme is dark throughout."
+      },
+      { "type": "color", "id": "c_ink_raised", "label": "Card surface", "default": "#47281d" },
+      { "type": "color", "id": "c_gold", "label": "Gold (primary)", "default": "#d6a654" },
+      { "type": "color", "id": "c_gold_pale", "label": "Gold highlight", "default": "#edd6ae" },
+      { "type": "color", "id": "c_gold_deep", "label": "Gold shadow", "default": "#b6812d" },
+      { "type": "color", "id": "c_cream", "label": "Body text", "default": "#f2ede4" }
+    ]
+  },
+  {
+    "name": "Motion",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Visitors who ask their device to reduce motion always get a still page, whatever is set here."
+      },
+      {
+        "type": "select", "id": "motion_level", "label": "Motion level", "default": "full",
+        "options": [
+          { "value": "full", "label": "Full" },
+          { "value": "reduced", "label": "Reduced (entrances only)" },
+          { "value": "off", "label": "Off" }
+        ]
+      },
+      {
+        "type": "checkbox", "id": "smooth_scroll", "label": "Smooth scrolling", "default": true
+      }
+    ]
+  },
+  {
+    "name": "Cart",
+    "settings": [
+      {
+        "type": "select", "id": "cart_type", "label": "Cart style", "default": "drawer",
+        "options": [
+          { "value": "drawer", "label": "Slide-out drawer" },
+          { "value": "page", "label": "Go to cart page" }
+        ]
+      },
+      { "type": "checkbox", "id": "cart_notes", "label": "Allow a gift message", "default": true },
+      {
+        "type": "checkbox", "id": "free_shipping_bar",
+        "label": "Show progress to free delivery", "default": true
+      },
+      {
+        "type": "number", "id": "free_shipping_threshold",
+        "label": "Free delivery over", "default": 60,
+        "info": "In dollars. Leave the progress bar off if you do not offer this."
+      }
+    ]
+  },
+  {
+    "name": "Shop details",
+    "settings": [
+      { "type": "text", "id": "phone", "label": "Phone", "default": "+1 (780) 244-3445" },
+      { "type": "text", "id": "email", "label": "Email", "default": "Sweetcastlebakery2020@gmail.com" },
+      {
+        "type": "textarea", "id": "address", "label": "Address",
+        "default": "3019 66 St NW, Edmonton, AB T6K 4B2, Canada"
+      },
+      {
+        "type": "textarea", "id": "hours", "label": "Opening hours",
+        "default": "Mon to Fri 09:00 - 17:30\nSat 10:30 - 18:30\nSun 11:00 - 18:30",
+        "info": "One line per group. Used for the open-now indicator and the search-engine listing."
+      },
+      { "type": "url", "id": "map_url", "label": "Google Maps link" },
+      { "type": "text", "id": "instagram", "label": "Instagram", "default": "https://www.instagram.com/sweet_castle_bakery" },
+      { "type": "text", "id": "facebook", "label": "Facebook" },
+      { "type": "text", "id": "tiktok", "label": "TikTok" },
+      { "type": "text", "id": "youtube", "label": "YouTube" }
+    ]
+  },
+  {
+    "name": "Catering",
+    "settings": [
+      {
+        "type": "text", "id": "catering_whatsapp", "label": "Manager WhatsApp number",
+        "info": "International format with country code, digits only, e.g. 17801234567. The 'Chat on WhatsApp' buttons stay hidden until this is set."
+      },
+      {
+        "type": "text", "id": "catering_whatsapp_message", "label": "WhatsApp opening message",
+        "default": "Hi Sweet Castle, I would like to ask about catering for an event."
+      },
+      { "type": "text", "id": "catering_phone", "label": "Catering phone", "info": "Leave empty to use the shop phone." },
+      { "type": "text", "id": "catering_email", "label": "Catering email", "info": "Shown on the page. Leave empty to use the shop email. Form inquiries always arrive at the store email (Settings → General)." }
+    ]
+  },
+  {
+    "name": "Product cards",
+    "settings": [
+      { "type": "checkbox", "id": "card_depth", "label": "Tilt cards towards the cursor", "default": true },
+      { "type": "checkbox", "id": "card_quick_add", "label": "Quick add to basket", "default": true },
+      { "type": "checkbox", "id": "card_wishlist", "label": "Save-for-later heart", "default": true },
+      { "type": "checkbox", "id": "card_vendor", "label": "Show the category", "default": false },
+      {
+        "type": "select", "id": "card_image_ratio", "label": "Image shape", "default": "square",
+        "options": [
+          { "value": "square", "label": "Square" },
+          { "value": "portrait", "label": "Portrait" },
+          { "value": "natural", "label": "As uploaded" }
+        ]
+      }
+    ]
+  }
+]

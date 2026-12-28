@@ -1,0 +1,48 @@
+{%- comment -%}
+  Full gallery. A masonry-ish grid using CSS columns, with a lightbox. Columns keep
+  the natural aspect of each photograph rather than cropping everything square.
+{%- endcomment -%}
+<section class="section gallery-full" data-section="gallery-full">
+  <div class="wrap">
+    <div class="section-head">
+      <h1 data-reveal-words>{{ section.settings.heading }}</h1>
+      {%- if section.settings.body != blank -%}
+        <p class="lede" data-reveal>{{ section.settings.body }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="masonry" data-lightbox-group>
+      {%- for block in section.blocks -%}
+        {%- assign img = block.settings.image -%}
+        {%- if img == blank -%}{%- continue -%}{%- endif -%}
+        <a class="masonry__item" data-lightbox
+           href="{{ img | image_url: width: 2000 }}"
+           aria-label="{{ 'accessibility.zoom_image' | t }}">
+          <img src="{{ img | image_url: width: 800 }}"
+               srcset="{{ img | image_url: width: 400 }} 400w,
+                       {{ img | image_url: width: 800 }} 800w,
+                       {{ img | image_url: width: 1200 }} 1200w"
+               sizes="(width >= 1024px) 30vw, (width >= 640px) 45vw, 92vw"
+               width="800" height="800" loading="lazy" decoding="async"
+               alt="{{ img.alt | default: 'Sweet Castle Bakery' | escape }}">
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Gallery",
+  "tag": "section",
+  "max_blocks": 50,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Gallery" },
+    { "type": "textarea", "id": "body", "label": "Short paragraph" }
+  ],
+  "blocks": [
+    { "type": "photo", "name": "Photograph",
+      "settings": [{ "type": "image_picker", "id": "image", "label": "Photograph" }] }
+  ],
+  "presets": [{ "name": "Gallery", "blocks": [{ "type": "photo" }] }]
+}
+{% endschema %}

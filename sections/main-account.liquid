@@ -1,0 +1,47 @@
+<section class="section account" data-section="account">
+  <div class="wrap">
+    <header class="account__head">
+      <h1>{{ 'customer.account.title' | t }}</h1>
+      <a class="btn btn--ghost btn--sm" href="{{ routes.account_logout_url }}">
+        <span>Log out</span>
+      </a>
+    </header>
+
+    <div class="account__grid">
+      <div class="account__orders">
+        <h2>{{ 'customer.orders.title' | t }}</h2>
+        {%- if customer.orders.size > 0 -%}
+          <ul class="orders" role="list">
+            {%- for order in customer.orders -%}
+              <li class="order-row">
+                <a class="order-row__id" href="{{ order.customer_url }}">{{ order.name }}</a>
+                <span class="order-row__date tabular">{{ order.created_at | date: '%e %b %Y' }}</span>
+                <span class="order-row__status">{{ order.fulfillment_status_label }}</span>
+                <span class="order-row__total tabular">{{ order.total_price | money }}</span>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- else -%}
+          <div class="empty">
+            <p class="dim">{{ 'customer.account.no_orders' | t }}</p>
+            <a class="btn btn--gold" href="{{ routes.all_products_collection_url }}">
+              <span>{{ 'general.continue_shopping' | t }}</span>
+            </a>
+          </div>
+        {%- endif -%}
+      </div>
+
+      <aside class="account__side">
+        <h2>{{ 'customer.account.details' | t }}</h2>
+        <p class="dim">{{ customer.name }}<br>{{ customer.email }}</p>
+        {{ customer.default_address | format_address }}
+        <a class="btn btn--ghost btn--block btn--sm" href="{{ routes.account_addresses_url }}">
+          <span>{{ 'customer.account.view_addresses' | t }}</span>
+        </a>
+      </aside>
+    </div>
+  </div>
+</section>
+{% schema %}
+{ "name": "Account", "tag": "section", "settings": [] }
+{% endschema %}
